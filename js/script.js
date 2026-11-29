@@ -101,42 +101,4 @@
   document.querySelectorAll("[data-year]").forEach(element => { element.textContent = new Date().getFullYear(); }); // Update the footer year.
 })();
 
-/* ADDED FOR MOTION */
-
-/* Scroll entrances — original portfolio template by CommunityPro. */
-(() => {
-  // Keep content still when reduced motion is preferred.
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-  // Unsupported browsers simply display the content normally.
-  if (!("IntersectionObserver" in window)) return;
-
-  // Watch for elements entering the visible part of the page.
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (!entry.isIntersecting) return; // Wait until this element appears.
-
-      const element = entry.target;
-
-      // Remove the animation afterward so hover effects work normally.
-      element.addEventListener("animationend", () => {
-        element.classList.remove("motion-enter");
-      }, { once: true });
-
-      element.classList.add("motion-enter");
-      observer.unobserve(element); // Animate each element only once.
-    });
-  }, {
-    threshold: 0.08 // Start when roughly 8% of the element is visible.
-  });
-
-  // Select existing components; no HTML changes are necessary.
-  document.querySelectorAll(`
-    .header-container,
-    #projects > .content-text,
-    .project .card,
-    .portfolio-section > .content-text,
-    .portfolio-panel,
-    #footer .container
-  `).forEach((element) => observer.observe(element));
-})();
+// Scroll entrances are managed in motion.js so preferences and cleanup have one owner.

@@ -3,6 +3,36 @@
     <html>
     <head>
         <meta charset="utf-8">
+        <!-- portfolio-graph-theme-sync: follow the enclosing portfolio before styles paint. -->
+        <script>
+            (function () {
+                var root = document.documentElement;
+                var parentRoot = null, saved = null, media = null;
+                function valid(theme) { return theme === "light" || theme === "dark"; }
+                try {
+                    if (window.parent !== window) parentRoot = window.parent.document.documentElement;
+                } catch (error) { /* Cross-origin frames use their own saved or system preference. */ }
+                try { saved = localStorage.getItem("theme"); } catch (error) { /* Storage is optional. */ }
+                try {
+                    if (typeof window.matchMedia === "function") media = window.matchMedia("(prefers-color-scheme: dark)");
+                } catch (error) { /* A missing preference API must not affect the graph. */ }
+                function applyTheme() {
+                    var inherited = null;
+                    try { if (parentRoot) inherited = parentRoot.getAttribute("data-theme"); } catch (error) { /* Fall back safely. */ }
+                    root.setAttribute("data-theme", valid(inherited) ? inherited : (valid(saved) ? saved : (media && media.matches ? "dark" : "light")));
+                }
+                applyTheme(); // Set the palette immediately; the D3 scripts below remain unchanged.
+                if (parentRoot && typeof MutationObserver === "function") {
+                    try {
+                        new MutationObserver(applyTheme).observe(parentRoot, { attributes: true, attributeFilter: ["data-theme"] });
+                    } catch (error) { /* The initial palette still works if observation is unavailable. */ }
+                }
+                if (!parentRoot && !valid(saved) && media) {
+                    if (typeof media.addEventListener === "function") media.addEventListener("change", applyTheme);
+                    else if (typeof media.addListener === "function") media.addListener(applyTheme); // Older Safari.
+                }
+            }());
+        </script>
         <style>
             :root {
                 color-scheme: dark;
@@ -102,6 +132,59 @@
                 .brand { flex-basis: 100%; margin-bottom: 2px; }
                 .hint { left: 8px; bottom: 8px; }
                 .details { right: 8px; bottom: 48px; }
+            }
+        </style>
+        <!-- Light-only overrides: preserve the export's original dark palette and all graph data. -->
+        <style>
+            :root[data-theme="light"] {
+                color-scheme: light;
+                --bg: #e8eef0;
+                --panel: rgba(244, 247, 248, .94);
+                --panel-border: #718c96;
+                --text: #102f39;
+                --muted: #365762;
+                --accent: #123742;
+                --accent-2: #00627b;
+            }
+            :root[data-theme="light"] body {
+                background:
+                    radial-gradient(circle at 15% 0%, rgba(18, 55, 66, .07), transparent 34%),
+                    radial-gradient(circle at 90% 100%, rgba(0, 98, 123, .05), transparent 32%),
+                    var(--bg);
+            }
+            :root[data-theme="light"] .toolbar,
+            :root[data-theme="light"] .details,
+            :root[data-theme="light"] .hint { box-shadow: 0 16px 40px rgba(18, 55, 66, .12); }
+            :root[data-theme="light"] .search-wrap input,
+            :root[data-theme="light"] button,
+            :root[data-theme="light"] .range-wrap {
+                border-color: var(--panel-border);
+                background: rgba(18, 55, 66, .04);
+                color: var(--text);
+            }
+            :root[data-theme="light"] .search-wrap input::placeholder { color: var(--muted); opacity: 1; }
+            :root[data-theme="light"] .search-wrap input:focus {
+                border-color: var(--accent);
+                box-shadow: 0 0 0 3px rgba(18, 55, 66, .14);
+            }
+            :root[data-theme="light"] button:hover,
+            :root[data-theme="light"] button[aria-pressed="true"] {
+                border-color: var(--accent);
+                background: rgba(18, 55, 66, .1);
+            }
+            :root[data-theme="light"] .range-wrap { color: var(--muted); }
+            :root[data-theme="light"] .link { stroke: #557682; stroke-opacity: .45; }
+            :root[data-theme="light"] .link.is-active { stroke: var(--accent-2); stroke-opacity: .9; }
+            :root[data-theme="light"] .node { stroke: rgba(18, 55, 66, .6); }
+            :root[data-theme="light"] .node:hover { stroke: var(--accent); }
+            :root[data-theme="light"] .node.is-selected {
+                stroke: var(--accent);
+                filter: drop-shadow(0 0 8px rgba(18, 55, 66, .35));
+            }
+            :root[data-theme="light"] .text { fill: var(--text); stroke: rgba(232, 238, 240, .96); }
+            :root[data-theme="light"] .tooltip {
+                background: rgba(244, 247, 248, .98);
+                box-shadow: 0 10px 26px rgba(18, 55, 66, .14);
             }
         </style>
     </head>

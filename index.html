@@ -39,9 +39,11 @@
     <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&amp;family=Ubuntu+Mono:wght@400;700&amp;display=swap" rel="stylesheet" /> <!-- swap keeps text visible while fonts load. -->
     <link rel="stylesheet" href="./css/style.css" /> <!-- Original CommunityPro stylesheet, unchanged. -->
     <link rel="stylesheet" href="./css/utilities.css" /> <!-- Original reusable styles, unchanged. -->
-    <link rel="stylesheet" href="./css/branding.css" /> <!-- Our additions load last, preserving the source layout. -->
-    <link rel="stylesheet" href="./css/motion.css" /> <!-- New css for motion -->
-  </head>  <body>
+    <link rel="stylesheet" href="./css/branding.css?v=3" /> <!-- Our additions load last, preserving the source layout. -->
+    <link rel="stylesheet" href="./css/motion.css?v=3" /> <!-- New css for motion -->
+    <link rel="stylesheet" href="./css/theme-motion-fixes.css?v=3"> <!-- fixes for motion-->
+  </head>
+  <body>
     <!-- Math deco in the bg -->
     <div class="motion-math-background" aria-hidden="true">
   <span class="motion-math-symbol" style="--x:7%; --y:18%; --size:2rem; --duration:27s; --delay:-4s;">∑</span>
@@ -93,10 +95,9 @@
           <h2>Defining your success!
           </h2> <!-- REPLACE with your wording. -->
           <h3>A quirky generalist & an aspiring data scientist!</h3> <!-- Remove this line if one line is enough. -->
-        <p>I'm currently studying as a <i> 1st year Bachelor of Science in Computer Science (AI and Cloud Computing)</i>  student at <b>CIIT College of Innovation and Integrated Technology</b> Brgy. Kamuning, Quezon City, Philippines.</p>
+        <p>I'm currently studying as a <i> 1st year Bachelor of Science in Computer Science (AI and Cloud Computing)</i>  student at <b>CIIT College of Innovation and Integrated Technology </b> at Brgy. Kamuning, Quezon City, Philippines.</p>
         </div>
         <a href="#contact" class="btn btn-secondary">Connect With Me</a> <!-- Original call-to-action style. -->
-           <button class="motion-control" type="button" data-motion-toggle aria-pressed="false" hidden>Pause moving symbols </button>
       </section>
    </header>
   
@@ -160,20 +161,6 @@
            </div>
          </div>
        </article>
-       <!-- PROJECT CARD 4: keep this together with PROJECT DETAILS 4 below when copying/removing. -->
-       <article class="card" data-project-category="ge"> <!-- You may use two values, e.g. tech ge, for shared categories. -->
-         <div class="portfolio-image-placeholder">[PROJECT IMAGE 4]</div> <!-- REPLACE this box after adding your screenshot. -->
-         <!-- <img class="portfolio-thumbnail" src="./assets/project/my-project-4.webp" alt="[DESCRIBE YOUR REAL OUTPUT]" loading="lazy" width="1200" height="750" /> -->
-         <div class="project-info"> <!-- Original tile label/link structure, now visible on touchscreens. -->
-           <div class="project-bio">
-             <h3>Oxytocin, Serotonin, Dopamine...</h3> <!-- REPLACE with your output title. -->
-             <p>A Zine Project</p> <!-- REPLACE with the actual tools used for this output. -->
-           </div>
-           <div class="project-link">
-             <a href="#project-4-details" data-open-project="project-4-details" aria-label="Open details for project 4">Details</a> <!-- All three ID references must agree. -->
-           </div>
-         </div>
-       </article>
        <!-- PROJECT CARD 5: keep this together with PROJECT DETAILS 5 below when copying/removing. -->
        <article class="card" data-project-category="misc"> <!-- You may use two values, e.g. tech ge, for shared categories. -->
          <div class="portfolio-image-placeholder">[PROJECT IMAGE 5]</div> <!-- REPLACE this box after adding your screenshot. -->
@@ -188,33 +175,16 @@
            </div>
          </div>
        </article>
-
-       <!-- PROJECT CARD 6: keep this together with PROJECT DETAILS 6 below when copying/removing. -->
-      <article class="card" data-project-category="misc"> <!-- You may use two values, e.g. tech ge, for shared categories. -->
-         <div class="portfolio-image-placeholder">[PROJECT IMAGE 6]</div> <!-- REPLACE this box after adding your screenshot. -->
-         <!-- <img class="portfolio-thumbnail" src="./assets/project/my-project-6.webp" alt="[DESCRIBE YOUR REAL OUTPUT]" loading="lazy" width="1200" height="750" /> -->
-         <div class="project-info"> <!-- Original tile label/link structure, now visible on touchscreens. -->
-           <div class="project-bio">
-             <h3>[MULTIMEDIA PROJECT 2 TITLE]</h3> <!-- REPLACE with your output title. -->
-             <p>[TOOLS USED]</p> <!-- REPLACE with the actual tools used for this output. -->
-           </div>
-           <div class="project-link">
-             <a href="#project-6-details" data-open-project="project-6-details" aria-label="Open details for project 6">Details</a> <!-- All three ID references must agree. -->
-           </div>
-         </div>
-       </article>
      </div>
      <p class="portfolio-note" data-project-empty hidden>No projects in this category.</p> <!-- Revealed only when the selected category is empty. -->
      <div class="portfolio-disclosures"> <!-- Metadata sits below the compact original tiles. -->
        <!-- PROJECT DETAILS 1: paired with PROJECT CARD 1. -->
-       <details id="project-1-details" class="portfolio-project-details" data-project-category="tech">
+       <details id="project-1-details" class="portfolio-project-details" data-project-category="coding">
          <summary>Quadratic Explorer</summary> <!-- Native disclosure also works without JavaScript. -->
          <dl class="portfolio-project-meta"> <!-- dt labels a field; dd supplies its value. -->
-           <div><dt>Subject / course</dt><dd>[SUBJECT OR COURSE]</dd></div>
-           <div><dt>Purpose</dt><dd>[YOUR DESCRIPTION OF THE OUTPUT'S PURPOSE]</dd></div>
-           <div><dt>Tools used</dt><dd>[ACTUAL TOOLS USED]</dd></div>
+           <div><dt>Subject / course</dt><dd>CS102 - Computer Programming 1</dd></div>
+           <div><dt>Tools used</dt><dd>Java</dd></div>
            <div><dt>My contribution</dt><dd>[YOUR SPECIFIC ROLE AND CONTRIBUTION]</dd></div>
-           <div><dt>What I learned</dt><dd>[YOUR OWN REFLECTION]</dd></div>
          </dl>
          <p>[ADD YOUR REAL OUTPUT LINK]</p> <!-- Visible text instead of a fake or broken link. -->
          <!-- REPLACE the paragraph above with a real link after adding or publishing your output. -->
@@ -222,7 +192,7 @@
          <!-- <p><a href="[YOUR_REAL_PUBLIC_PROJECT_URL]" target="_blank" rel="noopener noreferrer">View project</a></p> -->
        </details>
        <!-- PROJECT DETAILS 2: paired with PROJECT CARD 2. -->
-       <details id="project-2-details" class="portfolio-project-details" data-project-category="tech">
+       <details id="project-2-details" class="portfolio-project-details" data-project-category="coding">
          <summary>Info management — details</summary> <!-- Native disclosure also works without JavaScript. -->
          <dl class="portfolio-project-meta"> <!-- dt labels a field; dd supplies its value. -->
            <div><dt>Subject / course</dt><dd>[SUBJECT OR COURSE]</dd></div>
@@ -251,23 +221,8 @@
          <!-- <p><a href="./assets/project/output-3.pdf" target="_blank" rel="noopener noreferrer">View output</a></p> -->
          <!-- <p><a href="[YOUR_REAL_PUBLIC_PROJECT_URL]" target="_blank" rel="noopener noreferrer">View project</a></p> -->
        </details>
-       <!-- PROJECT DETAILS 4: paired with PROJECT CARD 4. -->
-       <details id="project-4-details" class="portfolio-project-details" data-project-category="ge">
-         <summary>Oxytocin, Serotonin, Dopamine...</summary> <!-- Native disclosure also works without JavaScript. -->
-         <dl class="portfolio-project-meta"> <!-- dt labels a field; dd supplies its value. -->
-           <div><dt>Subject / course</dt><dd>[SUBJECT OR COURSE]</dd></div>
-           <div><dt>Purpose</dt><dd>[YOUR DESCRIPTION OF THE OUTPUT'S PURPOSE]</dd></div>
-           <div><dt>Tools used</dt><dd>[ACTUAL TOOLS USED]</dd></div>
-           <div><dt>My contribution</dt><dd>[YOUR SPECIFIC ROLE AND CONTRIBUTION]</dd></div>
-           <div><dt>What I learned</dt><dd>[YOUR OWN REFLECTION]</dd></div>
-         </dl>
-         <p>[ADD YOUR REAL OUTPUT LINK]</p> <!-- Visible text instead of a fake or broken link. -->
-         <!-- REPLACE the paragraph above with a real link after adding or publishing your output. -->
-         <!-- <p><a href="./assets/project/output-4.pdf" target="_blank" rel="noopener noreferrer">View output</a></p> -->
-         <!-- <p><a href="[YOUR_REAL_PUBLIC_PROJECT_URL]" target="_blank" rel="noopener noreferrer">View project</a></p> -->
-       </details>
        <!-- PROJECT DETAILS 5: paired with PROJECT CARD 5. -->
-       <details id="project-5-details" class="portfolio-project-details" data-project-category="multimedia">
+       <details id="project-5-details" class="portfolio-project-details" data-project-category="misc">
          <summary>Ely³ - Ely Cubed's Speedcubing Photography</summary> <!-- Native disclosure also works without JavaScript. -->
          <dl class="portfolio-project-meta"> <!-- dt labels a field; dd supplies its value. -->
            <div><dt>Subject / course</dt><dd>[SUBJECT OR COURSE]</dd></div>
@@ -279,21 +234,6 @@
          <p>[ADD YOUR REAL OUTPUT LINK]</p> <!-- Visible text instead of a fake or broken link. -->
          <!-- REPLACE the paragraph above with a real link after adding or publishing your output. -->
          <!-- <p><a href="./assets/project/output-5.pdf" target="_blank" rel="noopener noreferrer">View output</a></p> -->
-         <!-- <p><a href="[YOUR_REAL_PUBLIC_PROJECT_URL]" target="_blank" rel="noopener noreferrer">View project</a></p> -->
-       </details>
-       <!-- PROJECT DETAILS 6: paired with PROJECT CARD 6. -->
-       <details id="project-6-details" class="portfolio-project-details" data-project-category="multimedia">
-         <summary>[MULTIMEDIA PROJECT 2 TITLE] — details</summary> <!-- Native disclosure also works without JavaScript. -->
-         <dl class="portfolio-project-meta"> <!-- dt labels a field; dd supplies its value. -->
-           <div><dt>Subject / course</dt><dd>[SUBJECT OR COURSE]</dd></div>
-           <div><dt>Purpose</dt><dd>[YOUR DESCRIPTION OF THE OUTPUT'S PURPOSE]</dd></div>
-           <div><dt>Tools used</dt><dd>[ACTUAL TOOLS USED]</dd></div>
-           <div><dt>My contribution</dt><dd>[YOUR SPECIFIC ROLE AND CONTRIBUTION]</dd></div>
-           <div><dt>What I learned</dt><dd>[YOUR OWN REFLECTION]</dd></div>
-         </dl>
-         <p>[ADD YOUR REAL OUTPUT LINK]</p> <!-- Visible text instead of a fake or broken link. -->
-         <!-- REPLACE the paragraph above with a real link after adding or publishing your output. -->
-         <!-- <p><a href="./assets/project/output-6.pdf" target="_blank" rel="noopener noreferrer">View output</a></p> -->
          <!-- <p><a href="[YOUR_REAL_PUBLIC_PROJECT_URL]" target="_blank" rel="noopener noreferrer">View project</a></p> -->
        </details>
      </div>
@@ -559,8 +499,8 @@
     An iframe embeds the graph as its own document; it does not merge its CSS with this page.
     Check that the export contains only notes and metadata you want to publish.
   -->
-  <iframe class="portfolio-embed portfolio-graph" src="./assets/graph/index.html" title="[ACCESSIBLE TITLE FOR YOUR PUBLIC OBSIDIAN GRAPH]" loading="lazy" width="1100" height="580"></iframe>
-  <p><a href="./assets/graph/index.html" target="_blank" rel="noopener noreferrer">Open graph in its own page</a></p>
+  <iframe class="portfolio-embed portfolio-graph" src="./assets/graph/index.html?v=3" title="[ACCESSIBLE TITLE FOR YOUR PUBLIC OBSIDIAN GRAPH]" loading="lazy" width="1100" height="580"></iframe>
+  <p><a href="./assets/graph/index.html?v=3" target="_blank" rel="noopener noreferrer">Open graph in its own page</a></p>
 </section>
 
 <!-- FUTURE PROJECTS: addition to the CommunityPro template. -->
@@ -609,7 +549,7 @@
          <p>Template copyright &copy; Communitypro 2022,  All rights reserved.</p> <!-- Original author acknowledgment retained; see LICENSE. -->
       </div>
    </footer>
-   <script src="./js/script.js" defer></script> <!-- Load once: it extends the original menu and theme behavior. -->
-   <script src="./js/motion.js" defer></script> <!-- Load the controller -->
+   <script src="./js/script.js?v=3" defer></script> <!-- Load once: it extends the original menu and theme behavior. -->
+   <script src="./js/motion.js?v=3" defer></script><!-- Load the controller -->
   </body>
 </html>

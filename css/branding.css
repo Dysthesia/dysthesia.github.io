@@ -254,6 +254,7 @@ body {
 /* OPTIONAL: use this if you added the previous 32px background grid. */
 body {
   animation: grid-drift 40s linear infinite;
+  animation-play-state: var(--math-play-state, paused); /* Share pause/resume with the floating symbols. */
 }
 
 @keyframes grid-drift {

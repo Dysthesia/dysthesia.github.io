@@ -1,0 +1,68 @@
+/*
+ * Theme and motion fixes for the CommunityPro portfolio customization.
+ * Original template: https://github.com/CommunityPro/portfolio-html
+ * Load AFTER style.css, utilities.css, branding.css and motion.css.
+ * This overlay remaps light colors and preserves image/certificate colors.
+ */
+
+:root { --theme-icon-filter: brightness(0) invert(1); } /* Both monochrome icons are visible on dark surfaces. */
+
+/* Explicit light choice: darker teal ink on cool silver surfaces. */
+:root[data-theme="light"] {
+  --primary-color: #123742; /* Filled buttons, links and decorative accents. */
+  --secondary-color: #245463; /* Button hover shade. */
+  --bg-primary: #dce6e9; /* Replace the near-white page with a silver/teal tint. */
+  --text-color: #102f39; /* Stronger body/heading ink. */
+  --text-color-two: #ffffff; /* White text stays inside dark filled buttons. */
+  --bg-secondary: #123742;
+  --card-background: #c5d6dd; /* Noticeable distinction between tiles and the page. */
+  --bg-secondary-two: #cad8de;
+  --panel-background: #eff4f6;
+  --muted-text: #365762; /* Secondary text still needs to be readable. */
+  --border-color: #557784; /* Dividers, inputs, panels and outlines are darker. */
+  --focus-color: #005f78;
+  --button-text: #ffffff;
+  --texture-line: rgba(18, 55, 66, .12); /* Also updates the earlier optional grid snippet. */
+  --math-symbol-color: #123742;
+  --math-symbol-opacity: .16; /* Visible teal decoration without turning it into foreground text. */
+  --theme-icon-filter: brightness(0); /* The original white sun SVG becomes dark ink. */
+  --contrast-divider: #557784;
+  color-scheme: light;
+}
+
+/* The same palette when JavaScript is unavailable and the device prefers light. */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) {
+    --primary-color: #123742;
+    --secondary-color: #245463;
+    --bg-primary: #dce6e9;
+    --text-color: #102f39;
+    --text-color-two: #ffffff;
+    --bg-secondary: #123742;
+    --card-background: #c5d6dd;
+    --bg-secondary-two: #cad8de;
+    --panel-background: #eff4f6;
+    --muted-text: #365762;
+    --border-color: #557784;
+    --focus-color: #005f78;
+    --button-text: #ffffff;
+    --texture-line: rgba(18, 55, 66, .12);
+    --math-symbol-color: #123742;
+    --math-symbol-opacity: .16;
+    --theme-icon-filter: brightness(0);
+    --contrast-divider: #557784;
+    color-scheme: light;
+  }
+}
+
+/* Dark mode keeps the existing colors because the new variables are unset there. */
+.motion-math-symbol {
+  color: var(--math-symbol-color, var(--text-color));
+  opacity: var(--math-symbol-opacity, .075);
+  animation-play-state: var(--math-play-state, paused); /* A single controller pauses both symbols and the grid. */
+}
+.theme-switch .toggle-icons > img { filter: var(--theme-icon-filter, none); } /* Only the small theme icons are recolored automatically. */
+.light-mode-ink { filter: var(--theme-icon-filter, none); } /* OPTIONAL: add this class to a white monochrome logo/icon. */
+.division { background: var(--contrast-divider, var(--card-background)); }
+
+/* Identity and reduced-motion animation rules live in motion.css. */

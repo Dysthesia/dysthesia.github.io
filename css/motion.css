@@ -9,7 +9,11 @@
 body { isolation: isolate; } /* Unlike transform, isolation does not change fixed-position navigation. */
 
 /* Logo: a short upward entrance and a soft outline that dissipates once. */
-#logo.motion-logo { position: relative; animation: motion-logo-enter 850ms cubic-bezier(.22, 1, .36, 1) both; }
+#logo.motion-logo { position: relative; }
+.motion-controller-ready #logo.motion-logo {
+  animation: motion-logo-enter 850ms cubic-bezier(.22, 1, .36, 1) both;
+  animation-play-state: var(--intro-play-state, running); /* Wait for a visible tab instead of spending the entrance off screen. */
+}
 #logo.motion-logo::before {
   content: ""; /* Decorative empty outline, not part of the logo's readable text. */
   position: absolute;
@@ -18,16 +22,25 @@ body { isolation: isolate; } /* Unlike transform, isolation does not change fixe
   border-radius: .5rem;
   pointer-events: none; /* The outline must never block the home link. */
   opacity: 0; /* The outline stays invisible after the one-time animation. */
+}
+.motion-controller-ready #logo.motion-logo::before {
   animation: motion-logo-outline 1100ms ease-out 120ms both;
+  animation-play-state: var(--intro-play-state, running);
 }
 
 /* Name: settle into place, then draw an understated teal/silver underline. */
-#intro-title.motion-name {
+#intro-title.motion-name,
+.header-container h1.motion-name {
   position: relative;
   max-width: 100%; /* Long names should wrap within the existing hero. */
-  animation: motion-name-enter 1000ms cubic-bezier(.22, 1, .36, 1) 140ms both;
 }
-#intro-title.motion-name::after {
+.motion-controller-ready #intro-title.motion-name,
+.motion-controller-ready .header-container h1.motion-name {
+  animation: motion-name-enter 1000ms cubic-bezier(.22, 1, .36, 1) 140ms both;
+  animation-play-state: var(--intro-play-state, running);
+}
+#intro-title.motion-name::after,
+.header-container h1.motion-name::after {
   content: "";
   position: absolute;
   left: 12%;
@@ -37,7 +50,12 @@ body { isolation: isolate; } /* Unlike transform, isolation does not change fixe
   border-radius: 2px;
   background: linear-gradient(90deg, transparent, var(--primary-color), transparent);
   transform-origin: center; /* Let the underline grow outward from its midpoint. */
+  opacity: .65; /* Identity remains readable with a static underline when JavaScript is unavailable. */
+}
+.motion-controller-ready #intro-title.motion-name::after,
+.motion-controller-ready .header-container h1.motion-name::after {
   animation: motion-name-underline 1000ms cubic-bezier(.22, 1, .36, 1) 500ms both;
+  animation-play-state: var(--intro-play-state, running);
 }
 
 @keyframes motion-logo-enter {
@@ -62,11 +80,13 @@ body { isolation: isolate; } /* Unlike transform, isolation does not change fixe
 .motion-math-background {
   position: fixed;
   inset: 0; /* Shorthand for top/right/bottom/left: 0. */
-  z-index: -1; /* Above the body's background, below ordinary content and navigation. */
+  z-index: 0; /* Explicitly above the page canvas; readable content is on layer 1. */
   overflow: hidden; /* Clip drifting symbols here instead of clipping the whole page. */
   pointer-events: none; /* Links, buttons, selection and scrolling keep working normally. */
   user-select: none;
 }
+/* Keep the navbar outside these content layers so its original fixed positioning still works. */
+.header-container, main, #footer { position: relative; z-index: 1; }
 .motion-math-symbol {
   position: absolute;
   left: var(--x); /* Position values are editable beside each symbol in the HTML. */
@@ -76,14 +96,14 @@ body { isolation: isolate; } /* Unlike transform, isolation does not change fixe
   font-weight: 400;
   line-height: 1;
   white-space: nowrap;
-  color: var(--text-color); /* The existing theme makes symbols teal or pale silver. */
-  opacity: .055; /* 5.5% opacity keeps decorative mathematics in the background. */
-  animation: motion-math-drift var(--duration, 26s) ease-in-out var(--delay, 0s) infinite alternate;
+  color: var(--math-symbol-color, var(--text-color)); /* Teal ink in light mode; pale ink in dark mode. */
+  opacity: var(--math-symbol-opacity, .075);
+  animation: motion-math-drift calc(var(--duration, 26s) * .75) ease-in-out var(--delay, 0s) infinite alternate;
   animation-play-state: var(--math-play-state, paused); /* Static if the controller is unavailable. */
 }
 @keyframes motion-math-drift {
-  from { transform: translate3d(-8px, 10px, 0) rotate(-4deg); }
-  to { transform: translate3d(12px, -20px, 0) rotate(4deg); } /* Small drift, not a sweep across text. */
+  from { transform: translate3d(-12px, 16px, 0) rotate(-4deg); }
+  to { transform: translate3d(18px, -28px, 0) rotate(4deg); } /* Still subtle, but easier to notice than the previous 20px drift. */
 }
 
 /* A lightweight control near the introduction, using the current palette. */
@@ -99,6 +119,7 @@ body { isolation: isolate; } /* Unlike transform, isolation does not change fixe
   font-size: .875rem;
 }
 .motion-control[aria-pressed="true"] { background: var(--card-background); color: var(--text-color); } /* Make the paused state visible too. */
+.motion-control:disabled { cursor: default; } /* A visible message explains a device-level reduced-motion preference. */
 
 /* Fewer symbols on phones; do not add expensive filters or mouse tracking. */
 @media (max-width: 670px) {
@@ -111,7 +132,11 @@ body { isolation: isolate; } /* Unlike transform, isolation does not change fixe
   #logo.motion-logo::before,
   #intro-title.motion-name,
   #intro-title.motion-name::after,
+  .header-container h1.motion-name,
+  .header-container h1.motion-name::after,
   .motion-math-symbol { animation: none !important; }
   #logo.motion-logo, #intro-title.motion-name { opacity: 1; transform: none; }
   #intro-title.motion-name::after { opacity: .65; transform: scaleX(1); }
 }
+
+/* Theme-specific symbol visibility is owned by theme-motion-fixes.css. */
