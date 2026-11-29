@@ -40,7 +40,19 @@
     <link rel="stylesheet" href="./css/style.css" /> <!-- Original CommunityPro stylesheet, unchanged. -->
     <link rel="stylesheet" href="./css/utilities.css" /> <!-- Original reusable styles, unchanged. -->
     <link rel="stylesheet" href="./css/branding.css" /> <!-- Our additions load last, preserving the source layout. -->
+    <link rel="stylesheet" href="./css/motion.css" /> <!-- New css for motion -->
   </head>  <body>
+    <!-- Math deco in the bg -->
+    <div class="motion-math-background" aria-hidden="true">
+  <span class="motion-math-symbol" style="--x:7%; --y:18%; --size:2rem; --duration:27s; --delay:-4s;">∑</span>
+  <span class="motion-math-symbol" style="--x:84%; --y:16%; --size:1.6rem; --duration:31s; --delay:-12s;">f(x)</span>
+  <span class="motion-math-symbol" style="--x:14%; --y:72%; --size:1.7rem; --duration:29s; --delay:-8s;">π</span>
+  <span class="motion-math-symbol" style="--x:87%; --y:76%; --size:1.6rem; --duration:33s; --delay:-18s;">x²</span>
+  <span class="motion-math-symbol" style="--x:29%; --y:40%; --size:1.4rem; --duration:35s; --delay:-21s;">√x</span>
+  <span class="motion-math-symbol" style="--x:72%; --y:48%; --size:1.7rem; --duration:30s; --delay:-6s;">σ</span>
+  <span class="motion-math-symbol" style="--x:47%; --y:86%; --size:1.4rem; --duration:32s; --delay:-14s;">P(A)</span>
+  <span class="motion-math-symbol" style="--x:54%; --y:9%; --size:1.8rem; --duration:28s; --delay:-10s;">∞</span>
+</div>
     <!-- Original template: CommunityPro — https://github.com/CommunityPro/portfolio-html -->
     <!-- START HERE: replace bracketed CONTENT in this file. Comments explain what each part does. -->
     <a class="portfolio-skip" href="#main-content">Skip to content</a>
@@ -48,7 +60,7 @@
       <!-- Navbar: original CommunityPro classes, dimensions and three-bar menu retained. -->
       <nav class="navbar" aria-label="Main navigation">
         <div class="container">
-          <div id="logo"> <!-- Changed from h1 so only the actual introduction is the main heading. -->
+          <div id="logo" class="motion-logo"> <!-- Changed from h1 so only the actual introduction is the main heading. -->
             <a class="portfolio-brand" href="#hero">dys</a> <!-- REPLACE with your initials, text mark, or image. -->
             <!-- IMAGE OPTION: replace the anchor above after adding your real logo file. -->
             <!-- <a href="#hero"><img src="./assets/my-logo.png" alt="[YOUR NAME] home" width="40" height="40" /></a> -->
@@ -76,7 +88,7 @@
 
       <section class="header-container" aria-labelledby="intro-title">
         <img class="profile-image" src="./assets/my-profile.jpg" alt="[DESCRIBE YOUR PHOTO OR AVATAR]" width="150" height="150" /> 
-        <h1 id="intro-title">Dysthesia</h1> <!-- REPLACE: the page's main heading. -->
+        <h1 id="intro-title" class="motion-name">Dysthesia</h1> <!-- REPLACE: the page's main heading. -->
         <div class="content-text"> <!-- Original centered two-line hero composition. -->
           <h2>Defining your success!
           </h2> <!-- REPLACE with your wording. -->
@@ -84,9 +96,10 @@
         <p>I'm currently studying as a <i> 1st year Bachelor of Science in Computer Science (AI and Cloud Computing)</i>  student at <b>CIIT College of Innovation and Integrated Technology</b> Brgy. Kamuning, Quezon City, Philippines.</p>
         </div>
         <a href="#contact" class="btn btn-secondary">Connect With Me</a> <!-- Original call-to-action style. -->
+           <button class="motion-control" type="button" data-motion-toggle aria-pressed="false" hidden>Pause moving symbols </button>
       </section>
    </header>
-   
+  
    
    <main id="main-content"> <!-- Main landmark begins after the original hero header. -->
    <!-- Projects: original grid and six-card layout from CommunityPro. -->
@@ -315,6 +328,7 @@
       <h3 id="interests-title">Interests</h3>
       <!-- These factual interests were supplied by you; update them as they change. -->
       <ul>
+        <li>One Piece!</li>
         <li>Speedcubing</li>
         <li>Mathematics: currently at Pre-Calculus level, reading <cite>Basic Mathematics</cite> by Serge Lang</li>
         <li>Reading classics and philosophy books: currently reading <cite>Think</cite> by Simon Blackburn and <cite>Meditations</cite> by Marcus Aurelius</li>
@@ -367,18 +381,23 @@
   <!-- REPLACE all three titles and examples; no strengths have been selected for you. -->
   <div class="portfolio-grid">
     <article class="portfolio-panel">
-      <h3>[STRENGTH 1]</h3>
+      <h3>Intellectual curiosity and love of learning</h3>
       <p>[YOUR DESCRIPTION OF STRENGTH 1]</p>
       <p><strong>Specific example:</strong> [A REAL SITUATION, WHAT YOU DID, AND THE RESULT]</p>
     </article>
     <article class="portfolio-panel">
-      <h3>[STRENGTH 2]</h3>
+      <h3>Creative and imaginative thinking</h3>
       <p>[YOUR DESCRIPTION OF STRENGTH 2]</p>
       <p><strong>Specific example:</strong> [A REAL SITUATION, WHAT YOU DID, AND THE RESULT]</p>
     </article>
     <article class="portfolio-panel">
-      <h3>[STRENGTH 3]</h3>
+      <h3>Empathy and emotional warmth</h3>
       <p>[YOUR DESCRIPTION OF STRENGTH 3]</p>
+      <p><strong>Specific example:</strong> [A REAL SITUATION, WHAT YOU DID, AND THE RESULT]</p>
+    </article>
+    <article class="portfolio-panel">
+      <h3>Charismatic communication</h3>
+      <p>[YOUR DESCRIPTION OF STRENGTH 4]</p>
       <p><strong>Specific example:</strong> [A REAL SITUATION, WHAT YOU DID, AND THE RESULT]</p>
     </article>
   </div>
@@ -591,5 +610,6 @@
       </div>
    </footer>
    <script src="./js/script.js" defer></script> <!-- Load once: it extends the original menu and theme behavior. -->
+   <script src="./js/motion.js" defer></script> <!-- Load the controller -->
   </body>
 </html>

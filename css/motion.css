@@ -1,0 +1,117 @@
+/*
+ * Identity and background motion for the CommunityPro portfolio customization.
+ * Original template: https://github.com/CommunityPro/portfolio-html
+ * LEARN: this file changes decoration only; your editable content stays in index.html.
+ * It loads after branding.css so its colors can use the existing theme variables.
+ */
+
+/* Create a local stacking context so the negative background layer stays visible. */
+body { isolation: isolate; } /* Unlike transform, isolation does not change fixed-position navigation. */
+
+/* Logo: a short upward entrance and a soft outline that dissipates once. */
+#logo.motion-logo { position: relative; animation: motion-logo-enter 850ms cubic-bezier(.22, 1, .36, 1) both; }
+#logo.motion-logo::before {
+  content: ""; /* Decorative empty outline, not part of the logo's readable text. */
+  position: absolute;
+  inset: -.4rem -.6rem; /* Give either a text logo or an image a little breathing room. */
+  border: 1px solid var(--primary-color);
+  border-radius: .5rem;
+  pointer-events: none; /* The outline must never block the home link. */
+  opacity: 0; /* The outline stays invisible after the one-time animation. */
+  animation: motion-logo-outline 1100ms ease-out 120ms both;
+}
+
+/* Name: settle into place, then draw an understated teal/silver underline. */
+#intro-title.motion-name {
+  position: relative;
+  max-width: 100%; /* Long names should wrap within the existing hero. */
+  animation: motion-name-enter 1000ms cubic-bezier(.22, 1, .36, 1) 140ms both;
+}
+#intro-title.motion-name::after {
+  content: "";
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  bottom: -.35rem;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, transparent, var(--primary-color), transparent);
+  transform-origin: center; /* Let the underline grow outward from its midpoint. */
+  animation: motion-name-underline 1000ms cubic-bezier(.22, 1, .36, 1) 500ms both;
+}
+
+@keyframes motion-logo-enter {
+  from { opacity: 0; transform: translateY(-8px) rotate(-4deg) scale(.96); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes motion-logo-outline {
+  0% { opacity: 0; transform: scale(.9); }
+  35% { opacity: .35; }
+  100% { opacity: 0; transform: scale(1.18); }
+}
+@keyframes motion-name-enter {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes motion-name-underline {
+  from { opacity: 0; transform: scaleX(.15); }
+  to { opacity: .65; transform: scaleX(1); }
+}
+
+/* A viewport-sized decorative layer behind content, independent of page height. */
+.motion-math-background {
+  position: fixed;
+  inset: 0; /* Shorthand for top/right/bottom/left: 0. */
+  z-index: -1; /* Above the body's background, below ordinary content and navigation. */
+  overflow: hidden; /* Clip drifting symbols here instead of clipping the whole page. */
+  pointer-events: none; /* Links, buttons, selection and scrolling keep working normally. */
+  user-select: none;
+}
+.motion-math-symbol {
+  position: absolute;
+  left: var(--x); /* Position values are editable beside each symbol in the HTML. */
+  top: var(--y);
+  font-family: var(--code-font);
+  font-size: var(--size, 1.6rem); /* Use 1.6rem unless an individual symbol specifies a size. */
+  font-weight: 400;
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--text-color); /* The existing theme makes symbols teal or pale silver. */
+  opacity: .055; /* 5.5% opacity keeps decorative mathematics in the background. */
+  animation: motion-math-drift var(--duration, 26s) ease-in-out var(--delay, 0s) infinite alternate;
+  animation-play-state: var(--math-play-state, paused); /* Static if the controller is unavailable. */
+}
+@keyframes motion-math-drift {
+  from { transform: translate3d(-8px, 10px, 0) rotate(-4deg); }
+  to { transform: translate3d(12px, -20px, 0) rotate(4deg); } /* Small drift, not a sweep across text. */
+}
+
+/* A lightweight control near the introduction, using the current palette. */
+.motion-control {
+  margin-top: 1rem;
+  padding: .45rem .85rem;
+  min-height: 44px;
+  border: 1px solid var(--border-color);
+  border-radius: 30px;
+  background: var(--bg-primary);
+  color: var(--muted-text);
+  font-family: var(--code-font);
+  font-size: .875rem;
+}
+.motion-control[aria-pressed="true"] { background: var(--card-background); color: var(--text-color); } /* Make the paused state visible too. */
+
+/* Fewer symbols on phones; do not add expensive filters or mouse tracking. */
+@media (max-width: 670px) {
+  .motion-math-symbol:nth-child(n + 5) { display: none; }
+}
+
+/* Reduced motion keeps the identity visible and the mathematics static. */
+@media (prefers-reduced-motion: reduce) {
+  #logo.motion-logo,
+  #logo.motion-logo::before,
+  #intro-title.motion-name,
+  #intro-title.motion-name::after,
+  .motion-math-symbol { animation: none !important; }
+  #logo.motion-logo, #intro-title.motion-name { opacity: 1; transform: none; }
+  #intro-title.motion-name::after { opacity: .65; transform: scaleX(1); }
+}
