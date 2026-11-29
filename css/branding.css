@@ -1,0 +1,275 @@
+/*
+ * PERSONALIZATION LAYER — original template by CommunityPro.
+ * Source: https://github.com/CommunityPro/portfolio-html
+ * style.css and utilities.css are unchanged from the uploaded repository.
+ * LEARN: this file loads last, so matching rules override earlier files.
+ */
+
+/* REPLACE these colors to recolor the site. Base colors match your reference image. */
+:root {
+  --brand-teal: #123742; /* Main brand color. */
+  --brand-silver: #d1d1d1; /* Supporting neutral. */
+  --brand-black: #000000; /* Strong contrast. */
+  --primary-color: #123742; /* Reuse the original template's button variable. */
+  --secondary-color: #245463; /* Button hover shade. */
+  --bg-primary: #f7f8f8; /* Light page background. */
+  --text-color: #123742; /* Body text. */
+  --text-color-two: #ffffff; /* Text on filled buttons. */
+  --bg-secondary: #123742; /* Original secondary button fill. */
+  --card-background: #e6ecee; /* Blank project tiles and subtle surfaces. */
+  --bg-secondary-two: #d1d1d1;
+  --panel-background: #ffffff; /* New panels. */
+  --muted-text: #455d66; /* Readable secondary text. */
+  --border-color: #bdcbcf;
+  --focus-color: #00728c; /* Visible keyboard focus. */
+  --button-text: #ffffff;
+  --weight-semibold: 500; /* Ubuntu medium. */
+  --weight-bold: 700; /* Ubuntu bold. */
+  --body-font: "Ubuntu", system-ui, sans-serif; /* Fallbacks work if web fonts fail. */
+  --code-font: "Ubuntu Mono", ui-monospace, monospace;
+  color-scheme: light; /* Match native browser controls to the page. */
+}
+
+/* The original data-theme hook changes variable values without changing layout. */
+:root[data-theme="dark"] {
+  --primary-color: #b8dae2;
+  --secondary-color: #d1e8ed;
+  --bg-primary: #081b21;
+  --text-color: #f0f3f4;
+  --text-color-two: #081b21;
+  --bg-secondary: #d1d1d1;
+  --card-background: #123742;
+  --bg-secondary-two: #1b424e;
+  --panel-background: #123742;
+  --muted-text: #c3d0d4;
+  --border-color: #49656f;
+  --focus-color: #b8dae2;
+  --button-text: #081b21;
+  color-scheme: dark;
+}
+
+/* Without JS, follow the device preference when no explicit theme exists. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --primary-color: #b8dae2;
+    --secondary-color: #d1e8ed;
+    --bg-primary: #081b21;
+    --text-color: #f0f3f4;
+    --text-color-two: #081b21;
+    --bg-secondary: #d1d1d1;
+    --card-background: #123742;
+    --bg-secondary-two: #1b424e;
+    --panel-background: #123742;
+    --muted-text: #c3d0d4;
+    --border-color: #49656f;
+    --focus-color: #b8dae2;
+    --button-text: #081b21;
+    color-scheme: dark;
+  }
+}
+
+/* Keep CommunityPro's geometry; update typography, color and accessibility. */
+html { scroll-padding-top: 6rem; } /* Leave room for the fixed navbar. */
+body { font-family: var(--body-font); font-size: 1rem; } /* 16px default reading size. */
+button, input { font: inherit; } /* Native controls can otherwise use a different font. */
+img { max-width: 100%; } /* Large images must fit their container. */
+p, h1, h2, h3, td, dd, a { overflow-wrap: anywhere; } /* Wrap long labels and URLs on phones. */
+button, summary { cursor: pointer; }
+[hidden] { display: none !important; } /* Grid rules must not override filtered-out cards. */
+a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible { outline: 3px solid var(--focus-color); outline-offset: 4px; }
+.btn-primary { color: var(--button-text); } /* The source assumed yellow buttons; teal needs light text. */
+.btn { font-family: var(--body-font); min-height: 44px; } /* Retain the original rounded shape. */
+.portfolio-mono, .portfolio-image-placeholder { font-family: var(--code-font); }
+.portfolio-skip { position: fixed; top: .5rem; left: .5rem; z-index: 40; transform: translateY(-200%); background: var(--panel-background); padding: .75rem; }
+.portfolio-skip:focus { transform: none; } /* Keyboard shortcut past repeated navigation. */
+.portfolio-brand { font-family: var(--code-font); font-size: 1.1rem; font-weight: 700; }
+.navbar .nav-link { font-size: .875rem; } /* Preserve source navigation spacing. */
+.navbar .theme-switch { display: flex; align-items: center; }
+.navbar .hamburger { border: 0; background: transparent; color: var(--text-color); }
+.theme-switch { position: relative; }
+.theme-switch #switch { display: block; position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); } /* Keep the original checkbox keyboard-accessible instead of display:none. */
+.theme-switch #switch:focus-visible + .toggle-icons { outline: 3px solid var(--focus-color); outline-offset: 4px; }
+.theme-switch .toggle-icons { min-width: 44px; min-height: 44px; gap: .2rem; }
+.portfolio-profile-placeholder { height: 150px; display: grid; place-items: center; text-align: center; padding: 1rem; background: var(--card-background); border: 1px dashed var(--border-color); font: 1rem var(--code-font); } /* Same footprint as the original avatar. */
+.header-container h1 { font-size: clamp(1.4rem, 4vw, 2rem); }
+
+/* The original six-tile grid keeps its three/two/one-column breakpoints. */
+#projects .card { position: relative; background: var(--card-background); color: var(--text-color); overflow: hidden; cursor: default; } /* Hide original demo screenshots rather than presenting them as your work. */
+.portfolio-image-placeholder { position: absolute; inset: 0; display: grid; place-content: center; padding: 1rem 1rem 6rem; text-align: center; color: var(--muted-text); }
+.portfolio-thumbnail { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; } /* Use the commented HTML image example after adding your file. */
+#projects .project-info { opacity: 1; position: absolute; inset: auto .65rem .65rem; padding: .7rem; border-radius: 5px; background: var(--bg-primary); align-items: flex-end; gap: .5rem; } /* Labels work on touchscreens without hovering. */
+#projects .project-bio { position: static; top: auto; left: auto; min-width: 0; } /* Remove the old 160px text offset within each tile. */
+#projects .project-bio h3, #projects .project-bio p, #projects .card a { font-size: .875rem; }
+#projects .card a { color: var(--text-color); text-decoration: underline; text-underline-offset: .2em; white-space: nowrap; }
+#projects .card:hover { box-shadow: inset 0 0 0 2px var(--primary-color); }
+.portfolio-project-details { border: 1px solid var(--border-color); border-radius: 5px; margin-top: .75rem; background: var(--panel-background); }
+.portfolio-project-details summary { padding: 1rem; font-weight: 500; }
+.portfolio-project-details > :not(summary) { margin: 0 1rem 1rem; }
+.portfolio-project-details a, .portfolio-section a { text-decoration: underline; text-underline-offset: .2em; }
+.portfolio-project-meta { display: grid; gap: .8rem; }
+.portfolio-project-meta dt { font-weight: 700; }
+.portfolio-project-meta dd { margin: 0; color: var(--muted-text); }
+.portfolio-filter { border: 0; display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1rem; }
+.portfolio-filter legend { margin-bottom: .5rem; font-weight: 500; }
+.portfolio-filter button { border: 1px solid var(--border-color); border-radius: 30px; padding: .6rem 1rem; background: var(--bg-primary); color: var(--text-color); min-height: 44px; }
+.portfolio-filter button[aria-pressed="true"] { background: var(--primary-color); color: var(--button-text); border-color: var(--primary-color); }
+.portfolio-project-count { font-size: .9rem; color: var(--muted-text); margin-bottom: 1rem; }
+
+/* Added sections reuse the source .container and centered .content-text. */
+.portfolio-section { margin: 4rem auto; scroll-margin-top: 6rem; }
+.portfolio-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+.portfolio-panel { padding: 1.4rem; border: 1px solid var(--border-color); border-radius: 5px; background: var(--panel-background); }
+.portfolio-panel > * + * { margin-top: .8rem; } /* Space adjacent content without empty paragraphs. */
+.portfolio-panel h3 { font-size: 1.2rem; }
+.portfolio-panel p, .portfolio-panel dd { color: var(--muted-text); }
+.portfolio-panel ul, .portfolio-panel ol { list-style: revert; padding-left: 1.25rem; } /* Restore bullets hidden by the original reset. */
+.portfolio-panel li + li { margin-top: .5rem; }
+.portfolio-placeholder { min-height: 160px; display: grid; place-content: center; padding: 1.2rem; background: var(--card-background); border: 1px dashed var(--border-color); text-align: center; color: var(--muted-text); font-family: var(--code-font); }
+.portfolio-note { color: var(--muted-text); font-size: .9rem; margin-block: 1rem; }
+.portfolio-section > p { margin-block: 1rem; }
+.portfolio-section > .portfolio-panel { margin-top: 1.5rem; } /* Separate the personality/goal panel from the content above it. */
+.portfolio-details { border: 1px solid var(--border-color); border-radius: 5px; margin-block: .65rem; background: var(--panel-background); }
+.portfolio-details summary { font-weight: 500; padding: .85rem; }
+.portfolio-details > :not(summary) { margin: 0 .85rem .85rem; }
+.portfolio-details details { margin-top: .65rem; }
+.portfolio-table-wrap { overflow-x: auto; } /* Let only the wide table scroll on a phone. */
+.portfolio-table { border-collapse: collapse; width: 100%; }
+.portfolio-table th, .portfolio-table td { text-align: left; vertical-align: top; padding: .8rem; border-bottom: 1px solid var(--border-color); }
+.portfolio-table caption { padding-bottom: .7rem; text-align: left; color: var(--muted-text); }
+.portfolio-table thead { background: var(--card-background); }
+.portfolio-table-wrap .portfolio-table { min-width: 520px; }
+.portfolio-panel .portfolio-table { min-width: 0; } /* The small PB table can wrap. */
+.portfolio-meta { display: grid; grid-template-columns: minmax(100px, .35fr) 1fr; gap: .6rem 1rem; }
+.portfolio-meta dt { font-weight: 700; }
+.portfolio-meta dd { margin: 0; }
+.portfolio-certificate-image { display: block; width: 100%; height: auto; }
+.portfolio-embed { display: block; width: 100%; height: 540px; border: 1px solid var(--border-color); }
+.portfolio-details > .portfolio-embed { width: calc(100% - 1.7rem); } /* Subtract the disclosure's horizontal margins to prevent overflow. */
+.portfolio-full-width { grid-column: 1 / -1; }
+.portfolio-disclosures { margin-top: 1.5rem; }
+#footer { background: #071419; } /* Keep the original dark footer in both modes. */
+#footer .container { padding-block: 2rem; }
+#footer p, #footer a { font-size: .9rem; color: #d1d1d1; }
+#footer a { text-decoration: underline; text-underline-offset: .2em; }
+.portfolio-footer-placeholder { margin: .5rem 0; font-family: var(--code-font); }
+
+/* Keep the source mobile breakpoint and drawer; add no-JS access. */
+@media (max-width: 670px) {
+  .navbar .hamburger[hidden], .navbar .nav-menu[hidden] { display: none; }
+  html:not(.portfolio-js) .navbar { position: static; } /* Show an ordinary menu if JS is unavailable. */
+  html:not(.portfolio-js) .navbar .container { height: auto; flex-wrap: wrap; }
+  html:not(.portfolio-js) .navbar .nav-menu { position: static; width: 100%; padding: 1rem 0; box-shadow: none; }
+  html:not(.portfolio-js) .header-container { margin-top: 2rem; }
+  .portfolio-grid { grid-template-columns: 1fr; }
+  .portfolio-meta { grid-template-columns: 1fr; }
+  .portfolio-table th, .portfolio-table td { padding: .5rem; }
+}
+
+/* Respect the visitor's operating-system preference for reduced movement. */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+
+
+/* Added bg math graph */
+
+/* Grid color for light mode. The last number controls opacity. */
+:root {
+  --texture-line: rgba(18, 55, 66, 0.06);
+}
+
+/* Pale grid lines for dark mode. */
+:root[data-theme="dark"] {
+  --texture-line: rgba(209, 209, 209, 0.05);
+}
+
+/* Also support the existing dark-mode fallback without JavaScript. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --texture-line: rgba(209, 209, 209, 0.05);
+  }
+}
+
+/* Draw vertical and horizontal lines over the existing background. */
+body {
+  background-image:
+    linear-gradient(
+      to right,
+      var(--texture-line) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      var(--texture-line) 1px,
+      transparent 1px
+    );
+
+  /* Width and height of each grid square. */
+  background-size: 32px 32px;
+}
+
+
+/* Added for motion */
+
+/* SCROLL ENTRANCE: JavaScript applies this class once per element. */
+.motion-enter {
+  animation: enter-page 650ms ease-out;
+}
+
+@keyframes enter-page {
+  from {
+    opacity: 0;
+    transform: translateY(20px); /* Start slightly below the final position. */
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* HOVER FEEDBACK: small movements keep the layout feeling stable. */
+.project .card,
+.btn {
+  transition:
+    transform 250ms ease,
+    box-shadow 250ms ease,
+    background-color 250ms ease;
+}
+
+.project .card:hover,
+.project .card:focus-within {
+  transform: translateY(-5px);
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn:active {
+  transform: scale(0.98); /* A small pressed-button response. */
+}
+
+/* OPTIONAL: use this if you added the previous 32px background grid. */
+body {
+  animation: grid-drift 40s linear infinite;
+}
+
+@keyframes grid-drift {
+  from {
+    background-position: 0 0;
+  }
+
+  to {
+    background-position: 32px 32px; /* Match your grid's background-size. */
+  }
+}
+
+/* Respect visitors who request reduced movement. */
+@media (prefers-reduced-motion: reduce) {
+  .motion-enter,
+  body {
+    animation: none !important;
+  }
+}

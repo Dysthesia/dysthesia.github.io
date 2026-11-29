@@ -1,101 +1,595 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <!-- Makes the page scale properly on phones. Keep this line. -->
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Ely Andres – Portfolio</title>
+  <head>
+    <meta charset="UTF-8" /> <!-- UTF-8 keeps names and mathematical symbols readable. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /> <!-- Required for phone layouts. -->
+    <!-- REPLACE all metadata placeholders; remove optional social tags until their real URLs exist. -->
+    <title>Dysthesia | Ely Andres</title>
+    <meta name="description" content="[YOUR SHORT PORTFOLIO DESCRIPTION]" />
+    <meta name="author" content="Dysthesia" />
+    <!-- OPTIONAL: uncomment after replacing EVERY bracketed value with a real public value. -->
+    <!--
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="[YOUR FULL PUBLISHED PORTFOLIO URL]" />
+    <meta property="og:title" content="[YOUR PAGE TITLE]" />
+    <meta property="og:description" content="[YOUR SHORT PORTFOLIO DESCRIPTION]" />
+    <meta property="og:image" content="[YOUR ABSOLUTE PUBLIC PREVIEW IMAGE URL]" />
+    <meta name="twitter:card" content="summary_large_image" />
+    -->
+    <!-- Read the saved theme before styles load to reduce a flash of the wrong background. -->
+    <script>
+      (() => { // Private scope: these variables are not shared with script.js.
+        let saved = null; // No saved value means use the device preference.
+        try { saved = localStorage.getItem("theme"); } catch { /* Storage may be blocked. */ }
+        const valid = saved === "light" || saved === "dark"; // Accept only supported choices.
+        document.documentElement.dataset.theme = valid ? saved : (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      })();
+    </script>
+    <!-- Original favicon assets are retained; replace them later if you have your own brand mark. -->
+    <!-- Relative ./ paths work when the site is hosted under a GitHub repository subpath. -->
+    <link rel="apple-touch-icon" sizes="180x180" href="./assets/favicon/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="./assets/favicon/favicon-16x16.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="./assets/favicon/android-chrome-192x192.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="./assets/favicon/android-chrome-512x512.png" />
+    <link rel="icon" type="image/x-icon" href="./assets/favicon/favicon.ico" />
+    <link rel="manifest" href="./assets/favicon/site.webmanifest" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" /> <!-- Begin the font connection early. -->
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&amp;family=Ubuntu+Mono:wght@400;700&amp;display=swap" rel="stylesheet" /> <!-- swap keeps text visible while fonts load. -->
+    <link rel="stylesheet" href="./css/style.css" /> <!-- Original CommunityPro stylesheet, unchanged. -->
+    <link rel="stylesheet" href="./css/utilities.css" /> <!-- Original reusable styles, unchanged. -->
+    <link rel="stylesheet" href="./css/branding.css" /> <!-- Our additions load last, preserving the source layout. -->
+  </head>  <body>
+    <!-- Original template: CommunityPro — https://github.com/CommunityPro/portfolio-html -->
+    <!-- START HERE: replace bracketed CONTENT in this file. Comments explain what each part does. -->
+    <a class="portfolio-skip" href="#main-content">Skip to content</a>
+    <header id="hero">
+      <!-- Navbar: original CommunityPro classes, dimensions and three-bar menu retained. -->
+      <nav class="navbar" aria-label="Main navigation">
+        <div class="container">
+          <div id="logo"> <!-- Changed from h1 so only the actual introduction is the main heading. -->
+            <a class="portfolio-brand" href="#hero">dys</a> <!-- REPLACE with your initials, text mark, or image. -->
+            <!-- IMAGE OPTION: replace the anchor above after adding your real logo file. -->
+            <!-- <a href="#hero"><img src="./assets/my-logo.png" alt="[YOUR NAME] home" width="40" height="40" /></a> -->
+          </div>
+          <ul class="nav-menu" id="nav-menu"> <!-- ID must match the hamburger's aria-controls. -->
+            <li><a class="nav-link" href="#projects">PROJECTS</a></li> <!-- #projects matches the section ID. -->
+            <li><a class="nav-link" href="#about">ABOUT</a></li>
+            <li><a class="nav-link" href="#skills">SKILLS</a></li>
+            <li><a class="nav-link btn btn-primary" href="#contact">CONTACT</a></li>
+            <li class="theme-switch" hidden> <!-- JS reveals a working switch; list content stays valid HTML. -->
+              <input type="checkbox" id="switch" aria-label="Dark mode" /> <!-- Space toggles this keyboard-accessible checkbox. -->
+              <label class="toggle-icons" for="switch" title="Toggle dark mode">
+                <img class="moon" src="./assets/moon.svg" alt="" aria-hidden="true" /> <!-- Retained original icon asset. -->
+                <img class="sun" src="./assets/sun.svg" alt="" aria-hidden="true" />
+              </label>
+            </li>
+          </ul>
+          <button class="hamburger" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="nav-menu" hidden> <!-- A real button works with keyboard and pointer. -->
+            <span class="bar" aria-hidden="true"></span> <!-- Original .bar classes keep the original animation. -->
+            <span class="bar" aria-hidden="true"></span>
+            <span class="bar" aria-hidden="true"></span>
+          </button>
+        </div>
+      </nav>
 
-  <!-- Two Google Fonts: a Japanese-style serif for headings, a clean sans for body text -->
-  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+      <section class="header-container" aria-labelledby="intro-title">
+        <img class="profile-image" src="./assets/my-profile.jpg" alt="[DESCRIBE YOUR PHOTO OR AVATAR]" width="150" height="150" /> 
+        <h1 id="intro-title">Dysthesia</h1> <!-- REPLACE: the page's main heading. -->
+        <div class="content-text"> <!-- Original centered two-line hero composition. -->
+          <h2>Defining your success!
+          </h2> <!-- REPLACE with your wording. -->
+          <h3>A quirky generalist & an aspiring data scientist!</h3> <!-- Remove this line if one line is enough. -->
+        <p>I'm currently studying as a <i> 1st year Bachelor of Science in Computer Science (AI and Cloud Computing)</i>  student at <b>CIIT College of Innovation and Integrated Technology</b> Brgy. Kamuning, Quezon City, Philippines.</p>
+        </div>
+        <a href="#contact" class="btn btn-secondary">Connect With Me</a> <!-- Original call-to-action style. -->
+      </section>
+   </header>
+   
+   
+   <main id="main-content"> <!-- Main landmark begins after the original hero header. -->
+   <!-- Projects: original grid and six-card layout from CommunityPro. -->
+   <section id="projects" class="project-container container" aria-labelledby="projects-title">
+     <div class="division" aria-hidden="true"></div> <!-- Original divider and spacing. -->
+     <div class="content-text">
+       <h2 id="projects-title">Projects</h2>
+       <!--p>[YOUR INTRODUCTION TO YOUR PROJECTS]</p-->
+     </div>
+     <fieldset class="portfolio-filter" data-project-filters hidden> <!-- JS reveals controls after attaching their handler. -->
+       <legend>Browse by category</legend>
+       <button type="button" data-filter="all" aria-pressed="true">All</button> <!-- all is a special case in script.js. -->
+       <button type="button" data-filter="coding" aria-pressed="false">Coding</button> <!-- Value must match a card's data-project-category. -->
+       <button type="button" data-filter="ge" aria-pressed="false">GE Subjects</button>
+       <button type="button" data-filter="misc" aria-pressed="false">Others</button>
+     </fieldset>
+     <p class="portfolio-project-count" data-project-count aria-live="polite"></p> <!-- Announce filter counts without moving focus. -->
+     <div class="project"> <!-- Original responsive three/two/one-column grid. -->
+       <!-- PROJECT CARD 1: keep this together with PROJECT DETAILS 1 below when copying/removing. -->
+       <article class="card" data-project-category="coding"> <!-- You may use two values, e.g. tech ge, for shared categories. -->
+         <div class="portfolio-image-placeholder">[PROJECT IMAGE 1]</div> <!-- REPLACE this box after adding your screenshot. -->
+         <!-- <img class="portfolio-thumbnail" src="./assets/project/my-project-1.webp" alt="[DESCRIBE YOUR REAL OUTPUT]" loading="lazy" width="1200" height="750" /> -->
+         <div class="project-info"> <!-- Original tile label/link structure, now visible on touchscreens. -->
+           <div class="project-bio">
+             <h3>Quadratic Explorer</h3> <!-- REPLACE with your output title. -->
+             <p>Java</p> <!-- REPLACE with the actual tools used for this output. -->
+           </div>
+           <div class="project-link">
+             <a href="#project-1-details" data-open-project="project-1-details" aria-label="Open details for project 1">Details</a> <!-- All three ID references must agree. -->
+           </div>
+         </div>
+       </article>
+       <!-- PROJECT CARD 2: keep this together with PROJECT DETAILS 2 below when copying/removing. -->
+       <article class="card" data-project-category="coding"> <!-- You may use two values, e.g. tech ge, for shared categories. -->
+         <div class="portfolio-image-placeholder">[PROJECT IMAGE 2]</div> <!-- REPLACE this box after adding your screenshot. -->
+         <!-- <img class="portfolio-thumbnail" src="./assets/project/my-project-2.webp" alt="[DESCRIBE YOUR REAL OUTPUT]" loading="lazy" width="1200" height="750" /> -->
+         <div class="project-info"> <!-- Original tile label/link structure, now visible on touchscreens. -->
+           <div class="project-bio">
+             <h3>[INFO MANAGEMENT PROJECT TEMPLATE]</h3> <!-- REPLACE with your output title. -->
+             <p>SQL</p> <!-- REPLACE with the actual tools used for this output. -->
+           </div>
+           <div class="project-link">
+             <a href="#project-2-details" data-open-project="project-2-details" aria-label="Open details for project 2">Details</a> <!-- All three ID references must agree. -->
+           </div>
+         </div>
+       </article>
+       <!-- PROJECT CARD 3: keep this together with PROJECT DETAILS 3 below when copying/removing. -->
+       <article class="card" data-project-category="ge"> <!-- You may use two values, e.g. tech ge, for shared categories. -->
+         <div class="portfolio-image-placeholder">[PROJECT IMAGE 3]</div> <!-- REPLACE this box after adding your screenshot. -->
+         <!-- <img class="portfolio-thumbnail" src="./assets/project/my-project-3.webp" alt="[DESCRIBE YOUR REAL OUTPUT]" loading="lazy" width="1200" height="750" /> -->
+         <div class="project-info"> <!-- Original tile label/link structure, now visible on touchscreens. -->
+           <div class="project-bio">
+             <h3>Glued To The Screen: Coping Mechanisms in Modern Times</h3>
+             <p>Speaker/Host for Symposium</p> <!-- REPLACE with the actual tools used for this output. -->
+           </div>
+           <div class="project-link">
+             <a href="#project-3-details" data-open-project="project-3-details" aria-label="Open details for project 3">Details</a> <!-- All three ID references must agree. -->
+           </div>
+         </div>
+       </article>
+       <!-- PROJECT CARD 4: keep this together with PROJECT DETAILS 4 below when copying/removing. -->
+       <article class="card" data-project-category="ge"> <!-- You may use two values, e.g. tech ge, for shared categories. -->
+         <div class="portfolio-image-placeholder">[PROJECT IMAGE 4]</div> <!-- REPLACE this box after adding your screenshot. -->
+         <!-- <img class="portfolio-thumbnail" src="./assets/project/my-project-4.webp" alt="[DESCRIBE YOUR REAL OUTPUT]" loading="lazy" width="1200" height="750" /> -->
+         <div class="project-info"> <!-- Original tile label/link structure, now visible on touchscreens. -->
+           <div class="project-bio">
+             <h3>Oxytocin, Serotonin, Dopamine...</h3> <!-- REPLACE with your output title. -->
+             <p>A Zine Project</p> <!-- REPLACE with the actual tools used for this output. -->
+           </div>
+           <div class="project-link">
+             <a href="#project-4-details" data-open-project="project-4-details" aria-label="Open details for project 4">Details</a> <!-- All three ID references must agree. -->
+           </div>
+         </div>
+       </article>
+       <!-- PROJECT CARD 5: keep this together with PROJECT DETAILS 5 below when copying/removing. -->
+       <article class="card" data-project-category="misc"> <!-- You may use two values, e.g. tech ge, for shared categories. -->
+         <div class="portfolio-image-placeholder">[PROJECT IMAGE 5]</div> <!-- REPLACE this box after adding your screenshot. -->
+         <!-- <img class="portfolio-thumbnail" src="./assets/project/my-project-5.webp" alt="[DESCRIBE YOUR REAL OUTPUT]" loading="lazy" width="1200" height="750" /> -->
+         <div class="project-info"> <!-- Original tile label/link structure, now visible on touchscreens. -->
+           <div class="project-bio">
+             <h3>Ely³ - Ely Cubed's Speedcubing Photography</h3> <!-- REPLACE with your output title. -->
+             <p>Event Photographer</p> <!-- REPLACE with the actual tools used for this output. -->
+           </div>
+           <div class="project-link">
+             <a href="#project-5-details" data-open-project="project-5-details" aria-label="Open details for project 5">Details</a> <!-- All three ID references must agree. -->
+           </div>
+         </div>
+       </article>
 
-  <!-- "defer" = load the script after the HTML is read, so it can find every element -->
-  <script src="script.js" defer></script>
-</head>
-<body>
+       <!-- PROJECT CARD 6: keep this together with PROJECT DETAILS 6 below when copying/removing. -->
+      <article class="card" data-project-category="misc"> <!-- You may use two values, e.g. tech ge, for shared categories. -->
+         <div class="portfolio-image-placeholder">[PROJECT IMAGE 6]</div> <!-- REPLACE this box after adding your screenshot. -->
+         <!-- <img class="portfolio-thumbnail" src="./assets/project/my-project-6.webp" alt="[DESCRIBE YOUR REAL OUTPUT]" loading="lazy" width="1200" height="750" /> -->
+         <div class="project-info"> <!-- Original tile label/link structure, now visible on touchscreens. -->
+           <div class="project-bio">
+             <h3>[MULTIMEDIA PROJECT 2 TITLE]</h3> <!-- REPLACE with your output title. -->
+             <p>[TOOLS USED]</p> <!-- REPLACE with the actual tools used for this output. -->
+           </div>
+           <div class="project-link">
+             <a href="#project-6-details" data-open-project="project-6-details" aria-label="Open details for project 6">Details</a> <!-- All three ID references must agree. -->
+           </div>
+         </div>
+       </article>
+     </div>
+     <p class="portfolio-note" data-project-empty hidden>No projects in this category.</p> <!-- Revealed only when the selected category is empty. -->
+     <div class="portfolio-disclosures"> <!-- Metadata sits below the compact original tiles. -->
+       <!-- PROJECT DETAILS 1: paired with PROJECT CARD 1. -->
+       <details id="project-1-details" class="portfolio-project-details" data-project-category="tech">
+         <summary>Quadratic Explorer</summary> <!-- Native disclosure also works without JavaScript. -->
+         <dl class="portfolio-project-meta"> <!-- dt labels a field; dd supplies its value. -->
+           <div><dt>Subject / course</dt><dd>[SUBJECT OR COURSE]</dd></div>
+           <div><dt>Purpose</dt><dd>[YOUR DESCRIPTION OF THE OUTPUT'S PURPOSE]</dd></div>
+           <div><dt>Tools used</dt><dd>[ACTUAL TOOLS USED]</dd></div>
+           <div><dt>My contribution</dt><dd>[YOUR SPECIFIC ROLE AND CONTRIBUTION]</dd></div>
+           <div><dt>What I learned</dt><dd>[YOUR OWN REFLECTION]</dd></div>
+         </dl>
+         <p>[ADD YOUR REAL OUTPUT LINK]</p> <!-- Visible text instead of a fake or broken link. -->
+         <!-- REPLACE the paragraph above with a real link after adding or publishing your output. -->
+         <!-- <p><a href="./assets/project/output-1.pdf" target="_blank" rel="noopener noreferrer">View output</a></p> -->
+         <!-- <p><a href="[YOUR_REAL_PUBLIC_PROJECT_URL]" target="_blank" rel="noopener noreferrer">View project</a></p> -->
+       </details>
+       <!-- PROJECT DETAILS 2: paired with PROJECT CARD 2. -->
+       <details id="project-2-details" class="portfolio-project-details" data-project-category="tech">
+         <summary>Info management — details</summary> <!-- Native disclosure also works without JavaScript. -->
+         <dl class="portfolio-project-meta"> <!-- dt labels a field; dd supplies its value. -->
+           <div><dt>Subject / course</dt><dd>[SUBJECT OR COURSE]</dd></div>
+           <div><dt>Purpose</dt><dd>[YOUR DESCRIPTION OF THE OUTPUT'S PURPOSE]</dd></div>
+           <div><dt>Tools used</dt><dd>[ACTUAL TOOLS USED]</dd></div>
+           <div><dt>My contribution</dt><dd>[YOUR SPECIFIC ROLE AND CONTRIBUTION]</dd></div>
+           <div><dt>What I learned</dt><dd>[YOUR OWN REFLECTION]</dd></div>
+         </dl>
+         <p>[ADD YOUR REAL OUTPUT LINK]</p> <!-- Visible text instead of a fake or broken link. -->
+         <!-- REPLACE the paragraph above with a real link after adding or publishing your output. -->
+         <!-- <p><a href="./assets/project/output-2.pdf" target="_blank" rel="noopener noreferrer">View output</a></p> -->
+         <!-- <p><a href="[YOUR_REAL_PUBLIC_PROJECT_URL]" target="_blank" rel="noopener noreferrer">View project</a></p> -->
+       </details>
+       <!-- PROJECT DETAILS 3: paired with PROJECT CARD 3. -->
+       <details id="project-3-details" class="portfolio-project-details" data-project-category="ge">
+         <summary>Glued To The Screen: Coping Mechanisms in Modern Times</summary> <!-- Native disclosure also works without JavaScript. -->
+         <dl class="portfolio-project-meta"> <!-- dt labels a field; dd supplies its value. -->
+           <div><dt>Subject / course</dt><dd>[SUBJECT OR COURSE]</dd></div>
+           <div><dt>Purpose</dt><dd>[YOUR DESCRIPTION OF THE OUTPUT'S PURPOSE]</dd></div>
+           <div><dt>Tools used</dt><dd>[ACTUAL TOOLS USED]</dd></div>
+           <div><dt>My contribution</dt><dd>[YOUR SPECIFIC ROLE AND CONTRIBUTION]</dd></div>
+           <div><dt>What I learned</dt><dd>[YOUR OWN REFLECTION]</dd></div>
+         </dl>
+         <p>[ADD YOUR REAL OUTPUT LINK]</p> <!-- Visible text instead of a fake or broken link. -->
+         <!-- REPLACE the paragraph above with a real link after adding or publishing your output. -->
+         <!-- <p><a href="./assets/project/output-3.pdf" target="_blank" rel="noopener noreferrer">View output</a></p> -->
+         <!-- <p><a href="[YOUR_REAL_PUBLIC_PROJECT_URL]" target="_blank" rel="noopener noreferrer">View project</a></p> -->
+       </details>
+       <!-- PROJECT DETAILS 4: paired with PROJECT CARD 4. -->
+       <details id="project-4-details" class="portfolio-project-details" data-project-category="ge">
+         <summary>Oxytocin, Serotonin, Dopamine...</summary> <!-- Native disclosure also works without JavaScript. -->
+         <dl class="portfolio-project-meta"> <!-- dt labels a field; dd supplies its value. -->
+           <div><dt>Subject / course</dt><dd>[SUBJECT OR COURSE]</dd></div>
+           <div><dt>Purpose</dt><dd>[YOUR DESCRIPTION OF THE OUTPUT'S PURPOSE]</dd></div>
+           <div><dt>Tools used</dt><dd>[ACTUAL TOOLS USED]</dd></div>
+           <div><dt>My contribution</dt><dd>[YOUR SPECIFIC ROLE AND CONTRIBUTION]</dd></div>
+           <div><dt>What I learned</dt><dd>[YOUR OWN REFLECTION]</dd></div>
+         </dl>
+         <p>[ADD YOUR REAL OUTPUT LINK]</p> <!-- Visible text instead of a fake or broken link. -->
+         <!-- REPLACE the paragraph above with a real link after adding or publishing your output. -->
+         <!-- <p><a href="./assets/project/output-4.pdf" target="_blank" rel="noopener noreferrer">View output</a></p> -->
+         <!-- <p><a href="[YOUR_REAL_PUBLIC_PROJECT_URL]" target="_blank" rel="noopener noreferrer">View project</a></p> -->
+       </details>
+       <!-- PROJECT DETAILS 5: paired with PROJECT CARD 5. -->
+       <details id="project-5-details" class="portfolio-project-details" data-project-category="multimedia">
+         <summary>Ely³ - Ely Cubed's Speedcubing Photography</summary> <!-- Native disclosure also works without JavaScript. -->
+         <dl class="portfolio-project-meta"> <!-- dt labels a field; dd supplies its value. -->
+           <div><dt>Subject / course</dt><dd>[SUBJECT OR COURSE]</dd></div>
+           <div><dt>Purpose</dt><dd>[YOUR DESCRIPTION OF THE OUTPUT'S PURPOSE]</dd></div>
+           <div><dt>Tools used</dt><dd>[ACTUAL TOOLS USED]</dd></div>
+           <div><dt>My contribution</dt><dd>[YOUR SPECIFIC ROLE AND CONTRIBUTION]</dd></div>
+           <div><dt>What I learned</dt><dd>[YOUR OWN REFLECTION]</dd></div>
+         </dl>
+         <p>[ADD YOUR REAL OUTPUT LINK]</p> <!-- Visible text instead of a fake or broken link. -->
+         <!-- REPLACE the paragraph above with a real link after adding or publishing your output. -->
+         <!-- <p><a href="./assets/project/output-5.pdf" target="_blank" rel="noopener noreferrer">View output</a></p> -->
+         <!-- <p><a href="[YOUR_REAL_PUBLIC_PROJECT_URL]" target="_blank" rel="noopener noreferrer">View project</a></p> -->
+       </details>
+       <!-- PROJECT DETAILS 6: paired with PROJECT CARD 6. -->
+       <details id="project-6-details" class="portfolio-project-details" data-project-category="multimedia">
+         <summary>[MULTIMEDIA PROJECT 2 TITLE] — details</summary> <!-- Native disclosure also works without JavaScript. -->
+         <dl class="portfolio-project-meta"> <!-- dt labels a field; dd supplies its value. -->
+           <div><dt>Subject / course</dt><dd>[SUBJECT OR COURSE]</dd></div>
+           <div><dt>Purpose</dt><dd>[YOUR DESCRIPTION OF THE OUTPUT'S PURPOSE]</dd></div>
+           <div><dt>Tools used</dt><dd>[ACTUAL TOOLS USED]</dd></div>
+           <div><dt>My contribution</dt><dd>[YOUR SPECIFIC ROLE AND CONTRIBUTION]</dd></div>
+           <div><dt>What I learned</dt><dd>[YOUR OWN REFLECTION]</dd></div>
+         </dl>
+         <p>[ADD YOUR REAL OUTPUT LINK]</p> <!-- Visible text instead of a fake or broken link. -->
+         <!-- REPLACE the paragraph above with a real link after adding or publishing your output. -->
+         <!-- <p><a href="./assets/project/output-6.pdf" target="_blank" rel="noopener noreferrer">View output</a></p> -->
+         <!-- <p><a href="[YOUR_REAL_PUBLIC_PROJECT_URL]" target="_blank" rel="noopener noreferrer">View project</a></p> -->
+       </details>
+     </div>
+     <a href="#future" class="btn btn-secondary">Future Projects</a> <!-- Original centered lower button, now a real section destination. -->
+   </section>
 
-  <!-- NAV: each href="#id" jumps to the section with that id -->
-  <header class="site-header">
-    <nav class="wrap">
-      <button id="theme-toggle" type="button">Dark</button>
-      <a href="#about" class="brand">Ely Andres</a>
-      <a href="#projects">Projects</a>
-      <a href="#self">Personality</a>
-      <a href="#goals">Goals</a>
-      <a href="#wip">Future Plans</a>
-    </nav>
-  </header>
+<!--
+  ADDITIONAL PORTFOLIO SECTIONS
+  Original portfolio template: CommunityPro
+  https://github.com/CommunityPro/portfolio-html
 
-  <main class="wrap">
+  Integrate these fragments into docs/index.html while retaining the template's
+  existing layout and original license. These are not a separate HTML document.
+  Replace bracketed text with your own content before publishing.
+  Comments explain markup; they do not appear on the published page.
+-->
 
-    <!-- 1. INTRODUCTION + OBSIDIAN GRAPH -->
-    <section id="about">
-      <h1>Hi, I’m Ely Andres.</h1>
-      <p class="lead">
-        Write 2–3 sentences here: who you are, what you are studying, and what you are working toward.
-      </p>
+<!-- ABOUT: addition to the CommunityPro template. -->
+<!-- id="about" is the destination of a navigation link whose href is "#about". -->
+<!-- aria-labelledby associates this section with the heading carrying the matching id. -->
+<section id="about" class="portfolio-section container" aria-labelledby="about-title">
+  <!-- Reuse the original template's content-text wrapper for a centered heading. -->
+  <div class="content-text">
+    <h2 id="about-title">About Me</h2>
+    <!-- REPLACE: use your own wording for every personal description. -->
+    <p></p>
+  </div>
 
-      <!-- An iframe shows another HTML page inside this one.
-           Export your Obsidian graph as "graph.html" and put it in this same folder.
-           If your graph lives on another site, replace src with its full URL. -->
-      <iframe class="graph" src="graph/index.html" title="Graph view of my Obsidian notes" loading="lazy"></iframe>
-      <p class="caption">My notes as a graph. Drag nodes around to explore.</p>
-    </section>
+  <!-- The supporting grid groups related content; CSS controls its responsive columns. -->
+  <div class="portfolio-grid">
+    <article class="portfolio-panel" aria-labelledby="interests-title">
+      <h3 id="interests-title">Interests</h3>
+      <!-- These factual interests were supplied by you; update them as they change. -->
+      <ul>
+        <li>Speedcubing</li>
+        <li>Mathematics: currently at Pre-Calculus level, reading <cite>Basic Mathematics</cite> by Serge Lang</li>
+        <li>Reading classics and philosophy books: currently reading <cite>Think</cite> by Simon Blackburn and <cite>Meditations</cite> by Marcus Aurelius</li>
+        <li>Minecraft Speedrunning (Currently learning how)</li>
+        <li>Geometry Dash (Hardest: Theory of Everything 2)</li>
+        <li>Akira Kurosawa films (Ikiru, Seven Samurai, Ran)</li>
+      </ul>
+    </article>
 
-    <!-- 2. PROJECTS VIEWER
-         The buttons and cards are empty here: script.js fills them from a list. -->
-    <section id="projects">
-      <h2>Projects</h2>
-      <div class="filters" id="filters"></div>
-      <div class="grid" id="project-grid"></div>
-
-      <!-- <dialog> is a built-in popup. JS opens it with .showModal() -->
-      <dialog id="project-dialog">
-        <h3 id="dialog-title"></h3>
-        <p id="dialog-body"></p>
-        <p><a id="dialog-link" href="#" target="_blank" rel="noopener">View project</a></p>
-        <button id="dialog-close">Close</button>
-      </dialog>
-    </section>
-
-    <!-- 3. SELF MAP: SWOT, Big 5, VIA -->
-    <section id="self">
-      <h2>Self map</h2>
-
-      <h3>SWOT</h3>
-      <!-- This one is plain HTML. Edit the <li> items directly. -->
-      <div class="swot">
-        <div><h4>Strengths</h4><ul><li>Add a strength</li><li>Add a strength</li></ul></div>
-        <div><h4>Weaknesses</h4><ul><li>Add a weakness</li><li>Add a weakness</li></ul></div>
-        <div><h4>Opportunities</h4><ul><li>Add an opportunity</li><li>Add an opportunity</li></ul></div>
-        <div><h4>Threats</h4><ul><li>Add a threat</li><li>Add a threat</li></ul></div>
+    <article class="portfolio-panel" aria-labelledby="cubing-title">
+      <h3 id="cubing-title">Speedcubing</h3>
+      <!-- Keep practice PBs separate from the official results on your WCA profile. -->
+      <div class="portfolio-table-wrap">
+        <!-- caption describes the whole table; scope identifies row and column headings. -->
+        <table class="portfolio-table">
+          <caption>Personal bests · unofficial · seconds</caption>
+          <thead>
+            <tr><th scope="col">Method</th><th scope="col">Single</th><th scope="col">Average</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">APB</th><td>10.70</td><td>14.33 · Average of 5</td></tr>
+            <!-- Your original message did not specify the CFOP average format. -->
+            <!-- OPTIONAL: add its exact format when you have confirmed it. -->
+            <tr><th scope="row">CFOP</th><td>8.86</td><td>12.26</td></tr>
+          </tbody>
+        </table>
       </div>
+      <!-- Always retain this visible link, since WCA may prevent iframe embedding. -->
+      <!-- target opens a separate tab; rel protects the original tab from the destination. -->
+      <p><a href="https://www.worldcubeassociation.org/persons/2025ANDR22" target="_blank" rel="noopener noreferrer">View official WCA results · 2025ANDR22</a></p>
+      <!-- details/summary gives a keyboard-operable expand/collapse control without JavaScript. -->
+      <details class="portfolio-details">
+        <summary>Try the embedded WCA profile</summary>
+        <p class="portfolio-note">If the profile cannot appear in the frame, use the official results link above.</p>
+        <!-- title names the frame for screen readers; lazy delays loading until it is needed. -->
+        <!-- CSS should make the frame responsive; width/height supply fallback dimensions. -->
+        <iframe class="portfolio-embed" src="https://www.worldcubeassociation.org/persons/2025ANDR22" title="WCA profile 2025ANDR22" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" width="800" height="600"></iframe>
+      </details>
+    </article>
+  </div>
+</section>
 
-      <h3>My Big 5</h3>
-      <div class="grid" id="big5-grid"></div>
+<!-- STRENGTHS: addition to the CommunityPro template. -->
+<section id="strengths" class="portfolio-section container" aria-labelledby="strengths-title">
+  <div class="content-text">
+    <h2 id="strengths-title">My Strengths</h2>
+    <p>[YOUR INTRODUCTION TO YOUR STRENGTHS]</p>
+  </div>
 
-      <h3>VIA character strengths</h3>
-      <ul class="chips" id="via-list"></ul>
-    </section>
+  <!-- REPLACE all three titles and examples; no strengths have been selected for you. -->
+  <div class="portfolio-grid">
+    <article class="portfolio-panel">
+      <h3>[STRENGTH 1]</h3>
+      <p>[YOUR DESCRIPTION OF STRENGTH 1]</p>
+      <p><strong>Specific example:</strong> [A REAL SITUATION, WHAT YOU DID, AND THE RESULT]</p>
+    </article>
+    <article class="portfolio-panel">
+      <h3>[STRENGTH 2]</h3>
+      <p>[YOUR DESCRIPTION OF STRENGTH 2]</p>
+      <p><strong>Specific example:</strong> [A REAL SITUATION, WHAT YOU DID, AND THE RESULT]</p>
+    </article>
+    <article class="portfolio-panel">
+      <h3>[STRENGTH 3]</h3>
+      <p>[YOUR DESCRIPTION OF STRENGTH 3]</p>
+      <p><strong>Specific example:</strong> [A REAL SITUATION, WHAT YOU DID, AND THE RESULT]</p>
+    </article>
+  </div>
 
-    <!-- 4. SMART GOALS -->
-    <section id="goals">
-      <h2>SMART goals</h2>
-      <div class="grid" id="goal-grid"></div>
-    </section>
+  <div class="portfolio-panel">
+    <h3>Personality, Learning, and Character Strengths</h3>
+    <!-- The categories below use your supplied results. No numerical scores are inferred. -->
+    <!-- OPTIONAL: add the assessment name and date in your own words. -->
+    <details class="portfolio-details">
+      <summary>Big Five · OCEAN</summary>
+      <p>[YOUR INTRODUCTION TO YOUR BIG FIVE RESULTS; OPTIONAL TEST SOURCE AND DATE]</p>
+      <!-- Each nested details element expands independently using the browser's native behavior. -->
+      <!-- Put your own reflection in each paragraph; these are not automatic interpretations. -->
+      <details class="portfolio-details">
+        <summary>O · Openness — High</summary>
+        <p>[YOUR REFLECTION ON OPENNESS AND A REAL PERSONAL EXAMPLE]</p>
+      </details>
+      <details class="portfolio-details">
+        <summary>C · Conscientiousness — Average</summary>
+        <p>[YOUR REFLECTION ON CONSCIENTIOUSNESS AND A REAL PERSONAL EXAMPLE]</p>
+      </details>
+      <details class="portfolio-details">
+        <summary>E · Extraversion — Average</summary>
+        <p>[YOUR REFLECTION ON EXTRAVERSION AND A REAL PERSONAL EXAMPLE]</p>
+      </details>
+      <details class="portfolio-details">
+        <summary>A · Agreeableness — High</summary>
+        <p>[YOUR REFLECTION ON AGREEABLENESS AND A REAL PERSONAL EXAMPLE]</p>
+      </details>
+      <details class="portfolio-details">
+        <summary>N · Neuroticism — High</summary>
+        <p>[YOUR REFLECTION ON NEUROTICISM AND A REAL PERSONAL EXAMPLE]</p>
+      </details>
+    </details>
 
-    <!-- 5. FUTURE WIP PROJECTS -->
-    <section id="wip">
-      <h2>Next up</h2>
-      <ul class="wip-list" id="wip-list"></ul>
-    </section>
+    <details class="portfolio-details">
+      <summary>Visual Learning Preference</summary>
+      <p>[DESCRIBE YOUR VISUAL LEARNING PREFERENCE IN YOUR OWN WORDS]</p>
+      <p>[ADD A SPECIFIC EXAMPLE OF HOW YOU USE VISUALS WHILE LEARNING]</p>
+    </details>
 
-  </main>
+    <details class="portfolio-details">
+      <summary>Top Five VIA Character Strengths</summary>
+      <p>[YOUR INTRODUCTION TO YOUR VIA RESULTS; OPTIONAL TEST SOURCE AND DATE]</p>
+      <!-- An ordered list preserves the ranking you supplied. -->
+      <ol>
+        <li><details class="portfolio-details"><summary>Love of Learning</summary><p>[YOUR PERSONAL EXAMPLE OF LOVE OF LEARNING]</p></details></li>
+        <li><details class="portfolio-details"><summary>Humor</summary><p>[YOUR PERSONAL EXAMPLE OF HUMOR]</p></details></li>
+        <li><details class="portfolio-details"><summary>Curiosity</summary><p>[YOUR PERSONAL EXAMPLE OF CURIOSITY]</p></details></li>
+        <li><details class="portfolio-details"><summary>Appreciation of Beauty &amp; Excellence</summary><p>[YOUR PERSONAL EXAMPLE OF APPRECIATION OF BEAUTY AND EXCELLENCE]</p></details></li>
+        <li><details class="portfolio-details"><summary>Love</summary><p>[YOUR PERSONAL EXAMPLE OF LOVE]</p></details></li>
+      </ol>
+    </details>
+  </div>
+</section>
 
-  <footer class="wrap">
-    <p>Contact: <a href="mailto:you@example.com">andreselyjahsantiago@gmail.com</a></p>
-  </footer>
+<!-- SKILLS: addition to the CommunityPro template. -->
+<section id="skills" class="portfolio-section container" aria-labelledby="skills-title">
+  <div class="content-text">
+    <h2 id="skills-title">Skills and Abilities</h2>
+    <p>[YOUR INTRODUCTION TO YOUR SKILLS]</p>
+  </div>
+  <!-- REPLACE every row with a skill you can demonstrate and an honest proficiency level. -->
+  <!-- The overflow wrapper keeps long table content usable on smaller screens. -->
+  <div class="portfolio-table-wrap">
+    <table class="portfolio-table">
+      <caption>Skills, proficiency, and capabilities</caption>
+      <thead><tr><th scope="col">Skill</th><th scope="col">Proficiency</th><th scope="col">What I can do</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">[SKILL 1]</th><td>[BEGINNER / INTERMEDIATE / ADVANCED]</td><td>[WHAT YOU CAN DO WITH THIS SKILL]</td></tr>
+        <tr><th scope="row">[SKILL 2]</th><td>[BEGINNER / INTERMEDIATE / ADVANCED]</td><td>[WHAT YOU CAN DO WITH THIS SKILL]</td></tr>
+        <tr><th scope="row">[SKILL 3]</th><td>[BEGINNER / INTERMEDIATE / ADVANCED]</td><td>[WHAT YOU CAN DO WITH THIS SKILL]</td></tr>
+        <tr><th scope="row">[SKILL 4]</th><td>[BEGINNER / INTERMEDIATE / ADVANCED]</td><td>[WHAT YOU CAN DO WITH THIS SKILL]</td></tr>
+        <tr><th scope="row">[SKILL 5]</th><td>[BEGINNER / INTERMEDIATE / ADVANCED]</td><td>[WHAT YOU CAN DO WITH THIS SKILL]</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <!-- To add a skill, duplicate one complete <tr>...</tr> row inside <tbody>. -->
+</section>
 
-</body>
+<!-- CERTIFICATES: addition to the CommunityPro template. -->
+<section id="certificates" class="portfolio-section container" aria-labelledby="certificates-title">
+  <div class="content-text">
+    <h2 id="certificates-title">Certifications and Training</h2>
+    <p>[YOUR INTRODUCTION TO YOUR CERTIFICATES]</p>
+  </div>
+  <div class="portfolio-grid">
+    <article class="portfolio-panel">
+      <h3>[CERTIFICATE TITLE 1]</h3>
+      <!-- This styled box avoids a broken image before your certificate file is supplied. -->
+      <div class="portfolio-placeholder">[CERTIFICATE IMAGE 1]</div>
+      <!-- REPLACE the box above after adding the real image to docs/assets/certificates/. -->
+      <!-- Relative paths are resolved from docs/index.html, not from this fragment's location. -->
+      <!--
+      <a href="./assets/certificates/certificate-1.jpg" target="_blank" rel="noopener noreferrer">
+        <img class="portfolio-certificate-image" src="./assets/certificates/certificate-1.jpg" alt="[DESCRIBE YOUR FIRST CERTIFICATE]" loading="lazy" width="1200" height="850">
+      </a>
+      -->
+      <!-- REPLACE metadata with the exact wording and date printed on your certificate. -->
+      <p><strong>Issuing organization:</strong> [ORGANIZATION]</p>
+      <p><strong>Completion date:</strong> [DATE]</p>
+      <p><strong>What I learned:</strong> [YOUR OWN DESCRIPTION OF WHAT YOU LEARNED]</p>
+      <p><strong>Verification:</strong> [VERIFICATION LINK IF AVAILABLE]</p>
+      <!-- OPTIONAL: replace the verification paragraph with this link only when you have a real URL. -->
+      <!-- <a href="[VERIFICATION_URL]" target="_blank" rel="noopener noreferrer">Verify certificate</a> -->
+    </article>
+    <article class="portfolio-panel">
+      <h3>[CERTIFICATE TITLE 2]</h3>
+      <div class="portfolio-placeholder">[CERTIFICATE IMAGE 2]</div>
+      <!-- REPLACE the box with the real image after its file has been added. -->
+      <!--
+      <a href="./assets/certificates/certificate-2.jpg" target="_blank" rel="noopener noreferrer">
+        <img class="portfolio-certificate-image" src="./assets/certificates/certificate-2.jpg" alt="[DESCRIBE YOUR SECOND CERTIFICATE]" loading="lazy" width="1200" height="850">
+      </a>
+      -->
+      <p><strong>Issuing organization:</strong> [ORGANIZATION]</p>
+      <p><strong>Completion date:</strong> [DATE]</p>
+      <p><strong>What I learned:</strong> [YOUR OWN DESCRIPTION OF WHAT YOU LEARNED]</p>
+      <p><strong>Verification:</strong> [VERIFICATION LINK IF AVAILABLE]</p>
+      <!-- <a href="[VERIFICATION_URL]" target="_blank" rel="noopener noreferrer">Verify certificate</a> -->
+    </article>
+  </div>
+</section>
+
+<!-- GOALS: addition to the CommunityPro template. -->
+<section id="goals" class="portfolio-section container" aria-labelledby="goals-title">
+  <div class="content-text">
+    <h2 id="goals-title">Current SMART Goals</h2>
+    <p>[YOUR INTRODUCTION TO YOUR CURRENT GOALS]</p>
+  </div>
+  <!-- Duplicate this whole article to add another goal with the same structure. -->
+  <article class="portfolio-panel">
+    <h3>[YOUR GOAL TITLE]</h3>
+    <p>[YOUR GOAL STATEMENT]</p>
+    <!-- A description list pairs each SMART criterion with your corresponding explanation. -->
+    <dl>
+      <dt><strong>Specific</strong></dt><dd>[THE EXACT OUTCOME YOU WANT TO COMPLETE]</dd>
+      <dt><strong>Measurable</strong></dt><dd>[THE NUMBER, CHECKPOINT, OR OUTPUT YOU WILL MEASURE]</dd>
+      <dt><strong>Achievable</strong></dt><dd>[YOUR AVAILABLE TIME, RESOURCES, AND PRACTICAL STEPS]</dd>
+      <dt><strong>Relevant</strong></dt><dd>[WHY THIS GOAL MATTERS TO YOUR STUDIES OR CAREER]</dd>
+      <dt><strong>Time-bound</strong></dt><dd>[YOUR TARGET DATE AND ANY INTERMEDIATE DEADLINES]</dd>
+    </dl>
+    <p><strong>Current progress:</strong> [YOUR ACTUAL PROGRESS]</p>
+    <p><strong>Last updated:</strong> [DATE]</p>
+  </article>
+</section>
+
+<!-- OBSIDIAN GRAPH: addition to the CommunityPro template. -->
+<section id="knowledge" class="portfolio-section container" aria-labelledby="knowledge-title">
+  <div class="content-text">
+    <h2 id="knowledge-title">Zettelkasten Graph View</h2>
+    <p>Here's a sneak peak of my digital brain...</p>
+  </div>
+
+  <!--
+    REPLACE: add your existing graph export as docs/assets/graph/index.html.
+    Copy its required CSS, JavaScript, and data files into the same folder structure.
+    Remove the placeholder box above and uncomment the frame and link below.
+    An iframe embeds the graph as its own document; it does not merge its CSS with this page.
+    Check that the export contains only notes and metadata you want to publish.
+  -->
+  <iframe class="portfolio-embed portfolio-graph" src="./assets/graph/index.html" title="[ACCESSIBLE TITLE FOR YOUR PUBLIC OBSIDIAN GRAPH]" loading="lazy" width="1100" height="580"></iframe>
+  <p><a href="./assets/graph/index.html" target="_blank" rel="noopener noreferrer">Open graph in its own page</a></p>
+</section>
+
+<!-- FUTURE PROJECTS: addition to the CommunityPro template. -->
+<section id="future" class="portfolio-section container" aria-labelledby="future-title">
+  <div class="content-text">
+    <h2 id="future-title">Future Projects</h2>
+    <p>[YOUR INTRODUCTION TO YOUR FUTURE PROJECTS]</p>
+  </div>
+  <!-- Planned work is displayed separately from completed sample outputs. -->
+  <div class="portfolio-grid">
+    <article class="portfolio-panel"><h3>Mathesia</h3><p>A RPG fantasy game using math as controls to fight.</p></article>
+    <article class="portfolio-panel"><h3>APB Speedcubing Method Tools</h3><p>Dedicated to Athefre's Pair and Block method in Rubik's cube speed solving, as there are only few tools dedicated to the method.</p></article>
+  </div>
+</section>
+
+<!-- CONTACT: addition to the CommunityPro template. -->
+<section id="contact" class="portfolio-section container" aria-labelledby="contact-title">
+  <div class="content-text">
+    <h2 id="contact-title">Contact and Professional Links</h2>
+    <p>[YOUR CONTACT INTRODUCTION]</p>
+  </div>
+  <!-- Keep contact details as visible placeholders until you choose a public destination. -->
+  <p>[YOUR PUBLIC PROFESSIONAL EMAIL ADDRESS OR PROFILE URL]</p>
+  <!--
+    REPLACE the paragraph above with one or both links below, after filling in real destinations.
+    mailto opens the visitor's email application; an HTTPS URL opens a professional profile.
+    Placeholder URLs remain commented so visitors cannot click an unfinished destination.
+  -->
+  <!-- <p><a href="mailto:YOUR_PUBLIC_EMAIL">YOUR_PUBLIC_EMAIL</a></p> -->
+  <!-- <p><a href="PUBLIC_PROFILE_URL" target="_blank" rel="noopener noreferrer">[YOUR PROFESSIONAL PROFILE LABEL]</a></p> -->
+</section>
+
+   </main>
+
+   <footer id="footer"> <!-- Original footer container and dark background retained. -->
+      <div class="container">
+         <p class="portfolio-footer-placeholder">[YOUR PUBLIC PROFESSIONAL EMAIL OR PROFILE URL]</p> <!-- REPLACE with a working contact link. -->
+         <!-- <a href="mailto:YOUR_PUBLIC_EMAIL">YOUR_PUBLIC_EMAIL</a> -->
+         <div class="social"> <!-- Original local icon assets remain available. Add only links you use. -->
+            <!-- Uncomment only after replacing a placeholder with your actual public profile URL. -->
+            <!-- <a href="[YOUR_PUBLIC_GITHUB_URL]" target="_blank" rel="noopener noreferrer"><img src="./assets/github-icon.svg" alt="GitHub" /></a> -->
+            <!-- <a href="[YOUR_PUBLIC_LINKEDIN_URL]" target="_blank" rel="noopener noreferrer"><img src="./assets/linkedin-icon.svg" alt="LinkedIn" /></a> -->
+         </div>
+         <p>Content &copy; <span data-year>2026</span> Dysthesia</p> <!-- REPLACE: your name; JS updates the year. -->
+         <p>Original portfolio template by <a href="https://github.com/CommunityPro/portfolio-html" target="_blank" rel="noopener noreferrer">CommunityPro</a>.</p> <!-- Keep this credit visible. -->
+         <p>Template copyright &copy; Communitypro 2022,  All rights reserved.</p> <!-- Original author acknowledgment retained; see LICENSE. -->
+      </div>
+   </footer>
+   <script src="./js/script.js" defer></script> <!-- Load once: it extends the original menu and theme behavior. -->
+  </body>
 </html>
