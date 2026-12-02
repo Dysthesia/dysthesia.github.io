@@ -207,17 +207,29 @@
        </details>
        <!-- PROJECT DETAILS 3: paired with PROJECT CARD 3. -->
        <details id="project-3-details" class="portfolio-project-details" data-project-category="ge">
-         <summary>Glued To The Screen: Coping Mechanisms in Modern Times</summary> <!-- Native disclosure also works without JavaScript. -->
-         <dl class="portfolio-project-meta"> <!-- dt labels a field; dd supplies its value. -->
-           <div><dt>Subject / course</dt><dd>GE005 - Purposive Communication</dd></div>
-           <div><dt>Purpose</dt><dd>Host/Speaker of the symposium about the philosophy of internet addiction (doomscrolling) and game addiction. </dd></div>
-           <div>
-            <img src="./assets/project/symposium_poster.jpg" alt="Description of the photo">
-            <img src="./assets/project/symposium_hosts.jpg" alt="Symposium hosts and speakers">
-           </div>
-         </dl>
-         <!-- <p> <a href="[YOUR_REAL_PUBLIC_PROJECT_URL]" target="_blank" rel="noopener noreferrer">View project</a></p> -->
-       </details>
+        <summary>Glued To The Screen: Coping Mechanisms in Modern Times</summary>
+        <dl class="portfolio-project-meta">
+          <div><dt>Subject / course</dt><dd>GE005 - Purposive Communication</dd></div>
+          <div><dt>Purpose</dt><dd>Host/Speaker of the symposium about the philosophy of internet addiction (doomscrolling) and game addiction.</dd></div>
+        </dl>
+        <!-- Keep images outside <dl>: that element holds label/value pairs. -->
+        <div class="portfolio-project-gallery">
+          <figure>
+            <!-- Both paths refer to YOUR poster; upload the actual JPG to assets/project/. -->
+            <a href="./assets/project/symposium_poster.jpg" target="_blank" rel="noopener noreferrer">
+              <img src="./assets/project/symposium_poster.jpg" alt="Glued To The Screen symposium poster" loading="lazy">
+            </a>
+            <figcaption>Symposium poster — select to view full size.</figcaption>
+          </figure>
+          <figure>
+            <!-- The anchor opens the uncropped original in a new tab. -->
+            <a href="./assets/project/symposium_hosts.jpg" target="_blank" rel="noopener noreferrer">
+              <img src="./assets/project/symposium_hosts.jpg" alt="Symposium hosts and speakers" loading="lazy">
+            </a>
+            <figcaption>Hosts and speakers — select to view full size.</figcaption>
+          </figure>
+        </div>
+      </details>
        <!-- PROJECT DETAILS 5: paired with PROJECT CARD 5. -->
        <details id="project-5-details" class="portfolio-project-details" data-project-category="misc">
          <summary>Ely³ - Ely Cubed's Speedcubing Photography</summary> <!-- Native disclosure also works without JavaScript. -->
@@ -624,7 +636,7 @@
 </section>
 
    </main>
-
+   <a class="back-to-top" href="#hero" data-back-to-top hidden>Back to top</a>
    <footer id="footer"> <!-- Original footer container and dark background retained. -->
       <div class="container">
          <p class="portfolio-footer-placeholder">andreselyjahsantiago@gmail.com</p> <!-- REPLACE with a working contact link. -->
@@ -641,5 +653,6 @@
    </footer>
    <script src="./js/script.js?v=3" defer></script> <!-- Load once: it extends the original menu and theme behavior. -->
    <script src="./js/motion.js?v=3" defer></script><!-- Load the controller -->
+   <script src="./js/usability.js?v=1" defer></script>
   </body>
 </html>
