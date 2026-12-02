@@ -1,0 +1,84 @@
+/* Usability additions for the portfolio based on CommunityPro's template.
+ * Original template: https://github.com/CommunityPro/portfolio-html
+ * Load this stylesheet LAST so these image sizes override earlier rules.
+ */
+
+/* Fixed to the viewport; keep the HTML directly inside <body>. */
+.back-to-top {
+  position: fixed;
+  right: calc(1rem + env(safe-area-inset-right, 0px));
+  bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+  z-index: 30; /* Above page content/navbar, below the keyboard skip link. */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px; /* Comfortable touch target. */
+  min-height: 44px;
+  padding: .65rem 1rem;
+  border: 1px solid var(--border-color, #557784);
+  border-radius: 999px;
+  background: var(--primary-color, #123742); /* Uses your current light/dark palette. */
+  color: var(--button-text, #fff);
+  box-shadow: 0 4px 16px rgb(0 0 0 / 18%);
+  font: 500 .9rem var(--body-font, "Ubuntu", sans-serif);
+  line-height: 1.4;
+  text-decoration: none;
+}
+.back-to-top:hover { text-decoration: underline; text-underline-offset: .2em; }
+.back-to-top:focus-visible { outline: 3px solid var(--focus-color, #005f78); outline-offset: 4px; }
+.back-to-top[hidden] { display: none; } /* JavaScript hides it near the top. */
+
+/* Two compact previews on wide screens; one column on phones. */
+.portfolio-project-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+.portfolio-project-gallery figure { min-width: 0; margin: 0; }
+.portfolio-project-gallery a { display: block; }
+.portfolio-project-gallery img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 22rem; /* EDIT: increase this if you prefer taller project previews. */
+  object-fit: contain; /* Preserve the whole poster/photo without cropping. */
+  margin-inline: auto;
+  border-radius: 5px;
+}
+.portfolio-project-gallery figcaption {
+  margin-top: .5rem;
+  color: var(--muted-text, #365762);
+  font-size: .9rem;
+  line-height: 1.5;
+  text-align: center;
+}
+
+/* Also limits images still using your older <dl> markup. */
+.portfolio-project-details .portfolio-project-meta img {
+  display: block;
+  width: 100%;
+  max-width: 26rem;
+  height: auto;
+  max-height: 22rem;
+  object-fit: contain;
+  margin: .75rem auto;
+}
+
+/* Full-size certificates open when clicked; previews stay compact. */
+.portfolio-certificate-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 18rem; /* EDIT: change this to adjust both certificate previews. */
+  object-fit: contain;
+  margin-inline: auto;
+  border-radius: 3px;
+}
+
+@media (max-width: 640px) {
+  .portfolio-project-gallery { grid-template-columns: minmax(0, 1fr); }
+  .portfolio-project-gallery img { max-height: 20rem; }
+}
+@media print {
+  .back-to-top { display: none !important; } /* Never cover printed pages or your CV. */
+}
