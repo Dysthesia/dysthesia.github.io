@@ -4,6 +4,10 @@ A GitHub Pages portfolio customized from the **actual uploaded [CommunityPro / p
 
 **Start with [START-HERE.md](START-HERE.md).** Open `docs/index.html` to view and edit the website. Personal descriptions are placeholders for you to write; the supplied interests, cubing PBs, Big Five labels, and VIA ranking remain included.
 
+## Purpose
+
+This website portfolio is intended to be used as a finals project for school purposes. This is not meant to be used currently as a portfolio for job application submissions.
+
 ## What was retained and added
 
 - Original centered introduction, navigation, six-tile project grid, and footer.
